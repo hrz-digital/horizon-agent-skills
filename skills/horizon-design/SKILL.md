@@ -4,7 +4,7 @@ description: Prepare Metadata-only Design Briefs for external dashboard or Struc
 compatibility: Requires Horizon CLI 1.x and Horizon Discovery contract v1; reads and integration remain subject to current Metadata authority.
 metadata:
   author: hrz-digital
-  version: "1.6.11"
+  version: "1.6.12"
 ---
 
 # Horizon Design
@@ -32,7 +32,7 @@ A new Dashboard design and a new Structure header design are each one Widget, ne
 
 Never read or export client Business Data while preparing a brief: neither Real nor Test instances, query results, lookup records, exports, screenshots of live content, nor existing mock fixtures. The one exception is a record count per included Structure, which shows nothing about the data itself: read it only as a total, through a window that returns no records, keep only the number, and never retain or repeat anything else from the response. Read schema-defined enum options as Metadata; do not query dynamic options to populate them. Metadata itself may embed client data: inspect source, literals, defaults, descriptions, Semantic, asset references and placement settings before including them. Build an allowlisted document rather than copying whole responses.
 
-Replace embedded business values with newly invented synthetic values or omit them and record the omission without repeating the value. Preserve schema codes and structural meaning. Exclude credentials, connection profiles, tokens, signed URLs, personal details, live identifiers and environment-specific executable links. When content cannot be safely separated, omit that section and mark the resulting limitation; never declare an incomplete source a faithful baseline. Do not execute unreviewed source to discover what it contains.
+Replace embedded business values with newly invented synthetic values or omit them and record the omission without repeating the value. Preserve schema codes and structural meaning. Exclude credentials, connection profiles, tokens, signed URLs, personal details, live identifiers and environment-specific executable links. Read Widget source, Data Source definitions and placement configuration through the narrowest advertised sections, redact before writing anything to disk, and if a section holds a secret, report only its location so User can remove and rotate it. When content cannot be safely separated, omit that section and mark the resulting limitation; never declare an incomplete source a faithful baseline. Do not execute unreviewed source to discover what it contains.
 
 These rules also apply to re-export after integration. Authorized live verification during integration belongs to the authoring workflow; its records and captures never enter a Design Brief. User intent to share a brief does not authorize sending it to an external service: save it locally and let User share it.
 

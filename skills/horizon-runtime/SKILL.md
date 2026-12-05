@@ -4,7 +4,7 @@ description: Operate Horizon Business Data and execute runtime Actions and Proce
 compatibility: Requires Horizon CLI 1.x and Horizon Discovery contract v1.
 metadata:
   author: hrz-digital
-  version: "1.6.11"
+  version: "1.6.12"
 ---
 
 # Horizon Runtime
@@ -19,7 +19,7 @@ Never impersonate another User or evaluate authorization locally.
 
 ## Enter
 
-Run `horizon` bootstrap. Continue only with explicit live-valid Connection Profile; pass its label through `--connection` on every Discovery and runtime request.
+Run `horizon` bootstrap, which verifies the User-installed Horizon CLI from its [official source](../horizon/references/cli-installation.md#provenance); never install or substitute it. Continue only with explicit live-valid Connection Profile; pass its label through `--connection` on every Discovery and runtime request.
 
 Completion: compatible CLI and Discovery confirmed, customer Installation explicitly selected, profile status `valid`.
 
@@ -42,7 +42,7 @@ Completion: the discovered input represents the requested interval, every suppli
 
 ## Work with Assets
 
-Use current Discovery to determine Asset visibility and follow returned upload, completion and download links. Explicit public visibility publishes completed bytes for direct anonymous reads; private access URLs expire. Treat object URLs as opaque and fetch them without Horizon credentials. A private access URL is a temporary secret: use it only for the requested transfer, and never repeat it in replies, write it to files or logs, or pass it to another service. Rediscover access when a private URL expires. When upload completion reports a content mismatch, check the local file and its declared format, then start a fresh upload through the CLI. Public byte access grants no Business Data or mutation authority. Soft deletion retains public bytes and cannot revoke a shared URL; authorized purge removes stored objects without promising removal from external caches.
+Use current Discovery to determine Asset visibility. Upload through `horizon asset upload` with the discovered upload href, so upload and completion URLs stay inside CLI transport. Explicit public visibility publishes completed bytes for direct anonymous reads; private access URLs expire. Download only when User asks for the bytes, through `horizon asset download` with the discovered download href and an `--output` path User chose; the CLI fetches the object URL itself and reports only file, size, content type and checksum. If the installed CLI lacks `asset download`, report that User must update Horizon CLI and stop; never request the download href with `horizon request` or fetch an object URL yourself. Rediscover access when a private URL expires. When upload completion reports a content mismatch, check the local file and its declared format, then start a fresh upload through the CLI. Public byte access grants no Business Data or mutation authority. Soft deletion retains public bytes and cannot revoke a shared URL; authorized purge removes stored objects without promising removal from external caches.
 
 ## Inspect Dashboards
 

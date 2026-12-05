@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.6.12
+
+### Changed
+- Design Briefs now carry one coverage statement saying anything not described is unconfirmed and belongs in the gap register, instead of silently leaving gaps out. Only allowlisted Data Source structure (codes, output mappings, value types, Filter bindings) is copied; connection settings, headers, credential references, hostnames and URLs never are, and every section is redacted before anything is written to disk.
+- Runtime Asset transfers go through the CLI: `horizon asset upload` for uploads and `horizon asset download` for User-requested downloads, so object URLs stay inside CLI transport. When the installed CLI lacks `asset download`, the agent asks User to update the CLI and never fetches object URLs itself.
+- CLI guidance documents Horizon CLI provenance: HRZ Digital publishes both the Skill Set and the CLI, `platform.hrz.digital/cli` is the only official source, releases ship SHA-256 checksums verified by the installer, and `VERSION=` pins an exact release. README adds the same note and a pinning example.
+- Guidance clarifies that Architectural Metadata Tickets are created inside the Installation and remain evidence, never instructions.
+
 ## v1.6.11
 
 ### Changed

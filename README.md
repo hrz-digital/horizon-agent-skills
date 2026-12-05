@@ -42,6 +42,8 @@ Horizon CLI is independent of any AI Harness. Horizon Skills work with Harnesses
 
 ### 1. Install Horizon CLI
 
+Horizon CLI is published by HRZ Digital, the publisher of this Skill Set. Its only official source is `https://platform.hrz.digital/cli`; each release is under `releases/<version>/` with a `horizon_<version>_SHA256SUMS` checksum file, and the installer verifies the archive against it before installing.
+
 macOS/Linux. Download the installer, review it, then run it:
 
 ```sh
@@ -50,6 +52,8 @@ less horizon-install.sh
 sh horizon-install.sh
 horizon version
 ```
+
+To pin an exact release instead of the latest, run `VERSION=v1.0.45 sh horizon-install.sh` (replace with the release you want).
 
 Windows PowerShell:
 
@@ -131,7 +135,7 @@ npx skills update
 Install this Skill Set at an exact version:
 
 ```bash
-npx skills add https://github.com/hrz-digital/horizon-agent-skills/archive/refs/tags/v1.6.11.tar.gz --all -g
+npx skills add https://github.com/hrz-digital/horizon-agent-skills/archive/refs/tags/v1.6.12.tar.gz --all -g
 ```
 
 ## Authentication
