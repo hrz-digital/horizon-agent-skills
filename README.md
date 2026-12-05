@@ -42,19 +42,24 @@ Horizon CLI is independent of any AI Harness. Horizon Skills work with Harnesses
 
 ### 1. Install Horizon CLI
 
-macOS/Linux:
+macOS/Linux. Download the installer, review it, then run it:
 
 ```sh
-curl -fsSL https://platform.hrz.digital/cli/install.sh | sh
+curl -fsSL https://platform.hrz.digital/cli/install.sh -o horizon-install.sh
+less horizon-install.sh
+sh horizon-install.sh
 horizon version
 ```
 
 Windows PowerShell:
 
 ```powershell
-irm https://platform.hrz.digital/cli/install.ps1 | iex
-horizon version
+irm https://platform.hrz.digital/cli/install.ps1 -OutFile horizon-install.ps1
+Get-Content .\horizon-install.ps1
+powershell -ExecutionPolicy Bypass -File .\horizon-install.ps1
 ```
+
+Then open a new terminal if needed and run `horizon version`.
 
 ### 2. Install Horizon Skills
 
@@ -111,21 +116,7 @@ Check whether a newer release is available:
 horizon version --check
 ```
 
-If an update is available, run the installer for your operating system.
-
-macOS/Linux:
-
-```sh
-curl -fsSL https://platform.hrz.digital/cli/install.sh | sh
-horizon version
-```
-
-Windows PowerShell:
-
-```powershell
-irm https://platform.hrz.digital/cli/install.ps1 | iex
-horizon version
-```
+If an update is available, follow the steps in [Install Horizon CLI](#1-install-horizon-cli) again.
 
 The installer resolves the latest release, verifies its checksum, and replaces the existing user-local executable. Stored Connection Profiles remain unchanged.
 
@@ -140,7 +131,7 @@ npx skills update
 Install this Skill Set at an exact version:
 
 ```bash
-npx skills add https://github.com/hrz-digital/horizon-agent-skills/archive/refs/tags/v1.6.10.tar.gz --all -g
+npx skills add https://github.com/hrz-digital/horizon-agent-skills/archive/refs/tags/v1.6.11.tar.gz --all -g
 ```
 
 ## Authentication

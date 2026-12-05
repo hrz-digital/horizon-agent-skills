@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.6.11
+
+### Changed
+- Horizon Skills no longer install or upgrade the Horizon CLI. On a missing or unsupported CLI the agent stops and shares the README installation instructions; an available update is reported with the same link while compatible work continues. README steps now download the installer for review before running it.
+- Design guidance reads the narrowest advertised Metadata sections, never repeats a secret found in source or configuration, and tells the User at delivery about missing, undefined or unsupported items that affect their request while still keeping them out of the Design Brief.
+- Runtime guidance treats private Asset access URLs as temporary secrets used only for the requested transfer.
+
 ## v1.6.10
 
 ### Added

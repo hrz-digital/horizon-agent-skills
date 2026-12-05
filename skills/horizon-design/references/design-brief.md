@@ -39,9 +39,11 @@ Read current Widget authoring and presentation catalogs and their linked schemas
 - Interaction outputs and host intents only if Discovery states how a Widget emits them; otherwise leave them out of the brief.
 - For headers: exact native navigation marker, reserved instance context, identity/Test presentation, ownership, content height, sticky configuration, native chrome boundaries and failure fallback.
 
-Copy exact executable details into the generated brief only from these current contracts. Do not fill gaps from memory, source-code inspection, or a previously exported brief. State only what Discovery states and leave out what it does not: the brief never lists missing, undefined or unsupported items.
+Copy exact executable details into the generated brief only from these current contracts. Do not fill gaps from memory, source-code inspection, or a previously exported brief. State only what Discovery states and keep lists of missing, undefined or unsupported items out of the brief. When delivering it, tell User about every such gap that affects their request.
 
 ## Existing-design baseline
+
+Read through the narrowest Metadata sections Discovery advertises. If a source or configuration contains a secret, never repeat it in replies, files or logs: tell User where it is, without its value, so they can remove and rotate it.
 
 Include the current effective HTML, CSS and JavaScript as separate fenced sections, plus data contracts, presentation inputs, interaction outputs, library and asset dependencies, and sanitized selected placement configuration. Include relevant Data Source definitions and their output mappings and Filter bindings. Separate reusable Widget definition from each placement's configuration.
 
@@ -68,7 +70,7 @@ Facts that are not Metadata and must not be read from Business Data:
 
 ## Run the metadata checks
 
-The procedure is one ordered pass: Describe, never invent; collect Metadata and platform facts; run these checks; generate the brief; then verify and deliver. Run these checks on the collected Metadata. Every hit about the meaning of Metadata becomes an open question. Include only what exists: the brief shares the current Metadata and how to work with it, and never lists items that are missing or do not exist.
+The procedure is one ordered pass: Describe, never invent; collect Metadata and platform facts; run these checks; generate the brief; then verify and deliver. Run these checks on the collected Metadata. Every hit about the meaning of Metadata becomes an open question. Include only what exists: the brief shares the current Metadata and how to work with it, and keeps lists of missing or nonexistent items out of the brief; tell User about those that affect their request.
 
 1. **Lifecycle fields:** when a Structure has more than one status-like enum, ask how they relate, which combinations are valid, and which values count as open, active, won, lost and closed. The default mapping must cover every value of every such enum, including values that fit more than one state, so that no stage or status is left without a meaning.
 2. **Final states:** for every status enum, ask whether its final option separates success from failure and whether a reason is recorded.
@@ -82,7 +84,7 @@ The procedure is one ordered pass: Describe, never invent; collect Metadata and 
 
 Request only links and paths that Discovery advertises, copied exactly. If a fact cannot be reached through an advertised link, leave it out of the brief; never try a guessed route to look for it; a guessed route fails with a 404 and the only valid recovery is back through Discovery.
 
-Collect these from current Discovery and include only what Discovery states. Leave out what it does not state: do not mention missing, undefined or unsupported items in the brief. Never fill a gap from memory or from an earlier brief: build every brief from fresh reads, and read earlier revisions only to choose the next revision number. A brief thinner than this list is expected when Discovery states less.
+Collect these from current Discovery and include only what Discovery states. Leave out what it does not state: do not mention missing, undefined or unsupported items in the brief, and tell User at delivery about those that affect their request. Never fill a gap from memory or from an earlier brief: build every brief from fresh reads, and read earlier revisions only to choose the next revision number. A brief thinner than this list is expected when Discovery states less.
 
 - **System fields and history:** state that every Business Instance has `created_at`, `created_by`, `updated_at` and `updated_by`, and add whatever else Discovery exposes about system fields, their types and any change history. Never state or imply that system fields do not exist, and never propose a new field for what a system field already provides.
 - **Option colors and icons:** the option tables already carry the colors and icons Metadata defines; state whether a Widget can use them only if Discovery says so.
