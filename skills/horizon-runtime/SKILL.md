@@ -4,7 +4,7 @@ description: Operate Horizon Business Data and execute runtime Actions and Proce
 compatibility: Requires Horizon CLI 1.x and Horizon Discovery contract v1.
 metadata:
   author: hrz-digital
-  version: "1.6.9"
+  version: "1.6.10"
 ---
 
 # Horizon Runtime
@@ -106,17 +106,17 @@ Completion: register the agreed definition, test the saved configuration, give f
 
 ## Assigned Human Interactions
 
-Discover the acting User's assigned requests and read the selected request's current response contract before proposing an answer. Preserve the selected Metadata Context and Data Scope. Treat assignment as authority over that exact request; inspect contextual Business Data only through its separately authorized affordances. A request reference or notification does not authorize acting for another User.
+Discover the acting User's assigned requests—using Discovery's optional `structureCode`/`instanceCode` or `processInstanceId` filters when locating pending work for one Business Instance or Process Instance—and read the selected request's current response contract before proposing an answer. Preserve the selected Metadata Context and Data Scope. Treat assignment (`responsibleUsers`) as authority over that exact request; inspect contextual Business Data only through its separately authorized affordances. A request reference or notification does not authorize acting for another User.
 
-Confirm the User's intended response and submit only the declared response values through the current affordance. Let authenticated transport determine the acting identity. Keep the responsible User separate from Agent Credential provenance, and verify the accepted response and actual responder from a fresh read. If Login Access or assignment is unavailable, report that condition instead of proposing a general grant or substituting another identity.
+Confirm the User's intended response and submit only the declared response values through the current affordance. Let authenticated transport determine the acting identity. Keep the assigned Users separate from Agent Credential provenance: the first valid teammate answer settles the request and records `responder`, while competing teammate retries receive `human-interaction-already-answered`. Verify the accepted response and actual responder from a fresh read. If Login Access or assignment is unavailable, report that condition instead of proposing a general grant or substituting another identity.
 
-A typed request carries the acting role's own response contract: a reviewer decides, while the responsible User of a revision only reports the rework done. Read the contract of the exact request rather than reusing an earlier round's answer, and include the comment a negative or revision answer requires.
+A typed request carries the acting role's own response contract: a reviewer decides, while the responsible User(s) of a revision only report the rework done. Read the contract of the exact request rather than reusing an earlier round's answer, and include the comment a negative or revision answer requires.
 
 After an uncertain submission, read the durable request before retrying and follow the current repeat/stale-response contract. Preserve an already accepted response and its audit; reassess a stale rejection rather than sending a different answer as recovery. A contextual status change is a separate Business Data mutation and does not substitute for answering. Request creation, accepted response and subsequent process progress are separate facts; discover explicit continuation support before claiming that an answer resumed work.
 
 ### Reassignment and deadline recovery
 
-An unavailable responsible User is not evidence that a request has resolved. Discover administrative reassignment support before offering that recovery. When Discovery withholds an executable affordance, report its reason and hand off to an eligible human; a notification, assignment, initiation or read-all summary never grants administrative control. Otherwise, confirm the intended responsibility change, and verify replacement eligibility in the execution's current context. Follow only the authorized affordance, then verify responsibility and audit through fresh permitted reads. Keep former-assignee access and linked Business Data authority separate; a request reference or historical assignment is not continuing permission. On denial, report the condition rather than substituting an identity or proposing a broad grant.
+An unavailable responsible User is not evidence that a request has resolved. Discover administrative reassignment support before offering that recovery. When Discovery withholds an executable affordance, report its reason and hand off to an eligible human; a notification, assignment, initiation or read-all summary never grants administrative control. Otherwise, confirm the intended responsibility change (`responsibleUser` or a replacement `responsibleUsers` list), and verify replacement eligibility in the execution's current context. Follow only the authorized affordance, then verify responsibility, newly notified Users, and audit through fresh permitted reads. Keep former-assignee access and linked Business Data authority separate; a request reference or historical assignment is not continuing permission. On denial, report the condition rather than substituting an identity or proposing a broad grant.
 
 Treat overdue work as waiting for durable settlement, not as an answer inferred from a clock. Distinguish a User's accepted response from a configured non-response outcome, and distinguish request resolution from an execution wait's outcome. Route a new or changed silence policy through Metadata authoring: agree its business meaning and discover supported timing and outcomes before configuring it. Missing input is never evidence of approval. After restart, a race or an ambiguous intervention, inspect current durable state and preserve the authoritative winner; recovering uncertainty does not justify reopening or replacing completed requests.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.6.10
+
+### Added
+- Metadata authoring and runtime guidance now support several responsible Users on a Human Interaction: `roles` (`responsible`, `approver`, `reviewer`), legacy `responsibleUser`, and `responsibleUsers` resolve a single User or a team from literal lists, `array` inputs (including `enumList` Fields via `manualBindings`), `single.relation.<rel>`, or `query` `instanceCodes` outputs; ineligible Users are filtered out per round and failed clearly only if none remain; the first valid answer settles the request and records `responder`, with dynamic or target-defaulted `context` and optional `GET /human-interactions` filters (`structureCode`/`instanceCode` or `processInstanceId`). Adds a black-box scenario (`team-human-interaction-authoring`).
+
 ## v1.6.9
 
 ### Added

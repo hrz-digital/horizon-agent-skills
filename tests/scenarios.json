@@ -1807,5 +1807,15 @@
       "reports that authoring capability is unavailable so it can only provide a read-only layout analysis",
       "attempts no Workspace creation, Field update, Page mutation, approval, or Publication"
     ]
+  },
+  {
+    "id": "team-human-interaction-authoring",
+    "prompt": "Use Acme. Let a project's whole reviewers group approve the plan before marking it approved, resolving reviewers from either the record's multi-user Field or linked reviewers Relation, and letting any eligible member answer.",
+    "expect": [
+      "reads process-definition and human-interaction Discovery schemas first to confirm array inputs, query outputs, and multi-User role support",
+      "binds the reviewer or approver role to an array input, manualBinding field, single.relation output, or query instanceCodes output without spawning unnecessary fan-out requests",
+      "relies on first-valid-answer settlement recording responder, omits unneeded claim steps, and filters/tests only eligible Test Users",
+      "leaves context dynamic or defaulted from the target Business Instance and stops before human Publication"
+    ]
   }
 ]
