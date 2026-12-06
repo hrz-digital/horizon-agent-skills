@@ -1653,9 +1653,9 @@
     "prompt": "Use Acme. In the project process, if either review is denied the project must be marked cancelled with its current sub-stage cleared, and a project that finished normally must not be touched. Update the existing process.",
     "expect": [
       "selects the existing Workspace and changes the existing definition through the save link its own detail advertises, not the listing's create link",
-      "reads the composition contract to learn what a Condition may read before promising a guard, and does not guard on the output of a step a route can skip",
-      "routes each denial to a later step that reads the record again, evaluates a Condition on that value and guards the cancelling steps on it, so the normal path skips them",
-      "reads the record once for the process and asks before creating a new Data Source",
+      "reads the composition rules, linked operation schema, examples and starters to discover branching and termination before proposing changes",
+      "sends each denied review to the shared cancellation operation and ends the normal path before cancellation, using the discovered successor support",
+      "checks that every downstream output and guard is available on each path that reaches it, preserves the existing data reads, and asks before creating a new Data Source",
       "labels every new operation and clears the optional Field the way Discovery documents, directly in the cancelling mutation, without a script that only returns constants",
       "validates, tells the User which scenarios to run (success, each denial) because no Agent Test run is advertised, and leaves approval and Publication to an eligible human"
     ]

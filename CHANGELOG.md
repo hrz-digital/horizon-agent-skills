@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.6.14
+
+### Changed
+- Process Definition authoring now uses current Discovery to plan branching and early termination, check downstream dependencies, and verify which operations each outcome runs or skips. The denial scenario checks that only denied reviews reach the cancellation operation.
+
 ## v1.6.13
 
 ### Changed
