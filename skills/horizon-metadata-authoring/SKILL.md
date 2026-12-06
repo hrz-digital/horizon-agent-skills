@@ -267,6 +267,14 @@ Exercise an early answer, restart during waiting, concurrent final answers and c
 
 Completion: exact request selection and response meaning are settled, the discovered composition validates, representative Test evidence proves the separate stages and recovery, and unsupported completion policies remain explicit.
 
+## Condition waiting
+
+When a process should pause until the primary Business Instance reaches a qualifying state, discover the exact condition-wait operation kind, schema, and starter from live Discovery before authoring. A condition wait holds the process until a condition over that primary Business Instance's current Fields and Expressions evaluates to true.
+
+The condition is evaluated on entry and re-evaluated after every committed change to that Business Instance, including Expression recalculations caused by changes to related Business Instances, with no polling. Empty values on the primary record evaluate to unknown and never satisfy the condition, even under negation; explicit empty checks work normally. The process must resolve to one unambiguous primary Structure, and unknown Field or Expression references or incompatible types fail Workspace validation before Publication.
+
+Completion: condition-wait support and starter are read from live Discovery, one unambiguous primary Structure and valid Field/Expression references are confirmed, empty-value semantics match business intent, and Workspace validation passes before Publication.
+
 ## Widgets
 
 For an external design round trip, use [horizon-design](../horizon-design/SKILL.md) to export a Design Brief or reconcile returned work before entering this execution procedure. Export privacy and baseline comparison belong there; this skill owns the resulting Workspace changes, Data Sources, bindings and validation. For raw-row Widget calculations, apply its completeness boundary and verify current Discovery supports the proposal.
