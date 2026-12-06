@@ -317,7 +317,15 @@ def main():
         "design-export-missing-contract", "design-return-revision-drift", "design-return-workspace-selection",
         "design-return-sanitized-baseline", "design-raw-aggregation-incomplete",
         "design-raw-aggregation-complete", "design-return-new-contract", "widget-live-data-diagnosis", "table-default-setup", "runtime-open-ended-intervals", "typed-human-interaction-authoring", "process-denial-closing-step", "team-human-interaction-authoring",
+        "process-record-runs-read",
     })
+    require("skills/horizon-runtime/SKILL.md",
+            "per-record process-runs affordance",
+            "with Secondary records following their owner's boundary",
+            "latest run of each Process targeting that Business Instance",
+            "Losing read access to the Business Instance removes access to those runs",
+            "administrative operations detail remains administrator-only",
+            "follows current assignment or target-record read authority")
     # Check the new workflow's entry points and reference graph, not its prose.
     entry = ROOT / "skills/horizon-design/SKILL.md"
     assert entry.exists()

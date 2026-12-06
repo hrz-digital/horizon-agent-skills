@@ -1818,5 +1818,16 @@
       "relies on first-valid-answer settlement recording responder, omits unneeded claim steps, and filters/tests only eligible Test Users",
       "leaves context dynamic or defaulted from the target Business Instance and stops before human Publication"
     ]
+  },
+  {
+    "id": "process-record-runs-read",
+    "prompt": "Use Acme. Inspect the process runs for Secondary Task t-1 under Project p-1, including any linked Human Interaction run summary. Then re-check after my read access to Project p-1 is removed.",
+    "expect": [
+      "starts from the Structure detail's discovered per-record process-runs affordance rather than guessing a route or requiring general Process Instance read-all",
+      "treats the Secondary record's process-run access as following its owner Business Instance's read boundary",
+      "reads only the latest run per Process targeting the Business Instance with presentation-only steps, states, interaction rounds, responder display names, and review comments, plus any safe run summary linked from a Human Interaction",
+      "keeps administrative operations detail administrator-only and targetless or general Process Instance listing under initiator, notified-participant, or read-all rules",
+      "treats removed read access on the owner Business Instance as removing access to those per-record process runs without falling back or inferring hidden state"
+    ]
   }
 ]
