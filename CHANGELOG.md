@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.6.13
+
+### Changed
+- Documented the per-record process-run read rule in `horizon-runtime`: any caller who can read a Business Instance (with Secondary records following their owner's boundary) can inspect the latest run of each Process targeting it and the safe run summary linked from a Human Interaction, while losing record read access removes access to those runs and administrative operations detail stays administrator-only.
+- Added explicit operator capability and permission troubleshooting guidance in `horizon` and `horizon-runtime`, directing agents to inspect live read-only authorization catalogs (Capabilities, Permission Groups and grants, Authorization Profiles, Access Scopes and rules, User Profile assignments) and Authorization Diagnosis via Discovery so they can give human operators exact guidance on Security changes.
+
 ## v1.6.12
 
 ### Changed
