@@ -318,6 +318,7 @@ def main():
         "design-return-sanitized-baseline", "design-raw-aggregation-incomplete",
         "design-raw-aggregation-complete", "design-return-new-contract", "widget-live-data-diagnosis", "table-default-setup", "runtime-open-ended-intervals", "typed-human-interaction-authoring", "process-denial-closing-step", "team-human-interaction-authoring",
         "process-record-runs-read",
+        "operator-capability-permission-guidance",
     })
     require("skills/horizon-runtime/SKILL.md",
             "per-record process-runs affordance",
@@ -326,6 +327,14 @@ def main():
             "Losing read access to the Business Instance removes access to those runs",
             "administrative operations detail remains administrator-only",
             "follows current assignment or target-record read authority")
+    require("skills/horizon/SKILL.md", "operator capability and permission troubleshooting")
+    require(
+        "skills/horizon-runtime/SKILL.md",
+        "## Investigating capabilities and permissions",
+        "read-only authorization inspection affordances",
+        "read-only inspection and diagnosis authority",
+        "exact, actionable guidance on what to change in Security",
+    )
     # Check the new workflow's entry points and reference graph, not its prose.
     entry = ROOT / "skills/horizon-design/SKILL.md"
     assert entry.exists()

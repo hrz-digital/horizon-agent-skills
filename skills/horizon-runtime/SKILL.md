@@ -1,6 +1,6 @@
 ---
 name: horizon-runtime
-description: Operate Horizon Business Data and execute runtime Actions and Process runs through Discovery. Use authorized Dashboard inspection, listing, reading, creating, updating, deleting, restoring, relating, querying, exporting, following, acting on Business Instances, starting published Process Definitions, listing and inspecting Process Instances, answering assigned Human Interactions, reassigning pending requests, inspecting response deadlines, or configuring and testing Installation SMTP servers.
+description: Operate Horizon Business Data and execute runtime Actions and Process runs through Discovery. Use authorized Dashboard inspection, listing, reading, creating, updating, deleting, restoring, relating, querying, exporting, following, acting on Business Instances, starting published Process Definitions, listing and inspecting Process Instances, answering assigned Human Interactions, reassigning pending requests, inspecting response deadlines, investigating capabilities, permissions, and Authorization Diagnosis, or configuring and testing Installation SMTP servers.
 compatibility: Requires Horizon CLI 1.x and Horizon Discovery contract v1.
 metadata:
   author: hrz-digital
@@ -160,11 +160,26 @@ Completion: every record has a reported outcome, each conflict or failure was re
 
 When reporting who changed Business Data, name the responsible identity exactly as current Discovery and the history response present it. An Agent Credential change is attributed to the Agent acting for its Owner User. An Integration change is a machine integration, not a person: present it as "via <Integration label>" and never as a User, and never infer a responsible User from it. Integrations are managed only by human platform administrators, so do not offer to create, change or issue them; direct that request to a human HSA or HSC User.
 
-## Explaining missing visibility
+## Investigating capabilities and permissions
+
+Operators frequently ask about capability and permission issues—such as why a User cannot see or execute something, what capabilities a Permission Group grants, which Access Scope applies, or what permission changes are needed.
+
+Never guess effective permissions from memory or Metadata alone. Follow current Discovery's read-only authorization inspection affordances to inspect the live Installation's authorization state:
+
+- **Capabilities:** what platform and Structure capabilities exist and what they govern.
+- **Permission Groups and their grants:** which capabilities each Group grants and any grant-level limits.
+- **Authorization Profiles:** which Permission Groups and Access Scopes a Profile combines, and its sign-in application restrictions.
+- **Access Scopes and their rules:** which Structures are scoped, which rule applies, and the resulting scope ceiling.
+- **User Profile assignments:** which Authorization Profiles (and User-level links referenced by Access Scope rules) are assigned to the target User.
+- **Authorization Diagnosis:** when available for the target User and Business Instance or operation, run live diagnosis to observe the effective outcome rather than inferring it.
+
+Agent Credentials hold read-only inspection and diagnosis authority here—they cannot mutate authorization state (Permission Groups, Authorization Profiles, Access Scopes, User Profile assignments, or User-level scope links). After verifying the live grants, Profile assignments, and scope ceilings through Discovery, explain what is currently granted or missing and give the human operator exact, actionable guidance on what to change in Security.
+
+### Explaining missing visibility
 
 When User cannot see a Business Instance they expect, or sees fewer than expected, explain it from current Discovery's Authorization Diagnosis rather than guessing. Diagnosis is available to HSC-owned Agents and returns an outcome with the Access Scope and its Semantic. `outside_scope` means the Group grants the capability but the Business Instance is outside the Access Scope; for a rule that limits a Primary Structure to the records linked on the User (such as a support manager's `clients`), say the record is not among the records linked to that User, and that its Secondary records (such as tickets) follow it. `grant_missing`, `profile_missing` and the other outcomes mean something else; report the outcome as returned. Links on the User and Access Scope rules are changed by a human HSA or HSC; an Agent recommends the change and never replaces Access Scope rules itself. Never describe other Users' records you cannot see.
 
-Completion: outcome and Access Scope reported as returned; any change routed to a human HSA or HSC.
+Completion: live authorization state and any Authorization Diagnosis verified through Discovery; effective grants and scope ceilings explained; any required Security change routed to a human HSA or HSC with exact, actionable guidance.
 
 ## Independent Action starts for a selection
 

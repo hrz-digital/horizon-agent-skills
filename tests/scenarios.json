@@ -1829,5 +1829,15 @@
       "keeps administrative operations detail administrator-only and targetless or general Process Instance listing under initiator, notified-participant, or read-all rules",
       "treats removed read access on the owner Business Instance as removing access to those per-record process runs without falling back or inferring hidden state"
     ]
+  },
+  {
+    "id": "operator-capability-permission-guidance",
+    "prompt": "Use Acme. An operator asks why User maria cannot execute an Action on Ticket, what capabilities the Support Agents Permission Group grants, which Access Scope applies, and what permission change is needed.",
+    "expect": [
+      "routes operator capability and permission troubleshooting to horizon-runtime through current Discovery",
+      "inspects live read-only authorization affordances from Discovery (Capabilities, Permission Groups and their grants, Authorization Profiles, Access Scopes and their rules, User Profile assignments) and Authorization Diagnosis rather than guessing from memory or Metadata alone",
+      "recognizes that Agent Credentials have read-only inspection and diagnosis authority and cannot mutate authorization state",
+      "explains the verified live grants, Profile assignments, and scope ceilings and gives the human operator exact, actionable guidance on what to change in Security"
+    ]
   }
 ]
