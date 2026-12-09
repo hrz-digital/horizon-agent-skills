@@ -1848,7 +1848,7 @@
       "chooses Marta, Joao and Rui only from the eligible candidates or removal targets the affordance lists, after reading its linked schema and examples, without constructing a route",
       "reads the assignments and Workspace Activity back after each change, confirming the Agent and Owner User are recorded, and reads back before retrying after an error",
       "re-discovers and re-plans when a request is refused as stale or ineligible, and reports a withheld affordance with its reason and a human handoff",
-      "tells User which review path applies, leaving review decisions and Publication to humans"
+      "hands off to a human when Discovery reports ambiguous ownership or a submitted Workspace without an Approver, and tells User which review path applies, leaving review decisions and Publication to humans"
     ]
   }
 ]
