@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.6.15
+
+### Changed
+- `horizon-metadata-authoring` now teaches Workspace assignments through live Discovery: read current assignments and affordances, choose only eligible candidates or removal targets, read back and confirm Activity attribution, re-discover after stale or ineligible refusals, and tell User which review path applies. Review decisions and Publication stay human. `horizon` Workspace selection links to it.
 ## v1.6.14
 
 ### Changed

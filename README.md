@@ -135,7 +135,7 @@ npx skills update
 Install this Skill Set at an exact version:
 
 ```bash
-npx skills add https://github.com/hrz-digital/horizon-agent-skills/archive/refs/tags/v1.6.14.tar.gz --all -g
+npx skills add https://github.com/hrz-digital/horizon-agent-skills/archive/refs/tags/v1.6.15.tar.gz --all -g
 ```
 
 ## Authentication
