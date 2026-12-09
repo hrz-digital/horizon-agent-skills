@@ -4,7 +4,7 @@ description: Propose Horizon Metadata through Workspaces. Use when creating or c
 compatibility: Requires HSC-owned Agent access through Horizon CLI 1.x and Horizon Discovery contract v1.
 metadata:
   author: hrz-digital
-  version: "1.6.14"
+  version: "1.6.15"
 ---
 
 # Horizon Metadata Authoring
@@ -157,6 +157,18 @@ Completion: modeling decisions are confirmed, every in-scope Page's default View
 7. Follow [Execution and User testing](../horizon-interview/SKILL.md#execution-and-user-testing): offer manual checks, apply requested adjustments, and revalidate. Submit the completed Workspace only when current Discovery exposes a human-review submission affordance.
 
 Completion: all agreed Metadata changes exist in the selected Workspace, required validation and diff evidence is shown, no server-reported issue remains unresolved including `default_nodes_required` on any in-scope Page, or User has decided how to handle each pre-existing out-of-scope issue, unresolved human Attention is surfaced, and work stops before acknowledgement, approval, or Publication.
+
+## Workspace assignments
+
+Co-authors and the Approver are Workspace assignments the Owner User behind the Agent Credential may change through live Discovery. Only a human acts as the Approver: review decisions and Publication stay human.
+
+1. Read the selected Workspace's current assignments and assignment affordances from Workspace-context Discovery, then name the Owner User you act for. Confirm the requested change with User: add or remove a Co-author, or set or replace the Approver.
+2. Choose targets only from the affordance's eligible candidates or removal targets, and fetch its linked schema and examples before building the request. When the affordance is withheld, report its stable reason and hand off to a human Owner or administrator; never construct a route or substitute another identity.
+3. Submit the assignment, then read the assignments back and read Workspace Activity to confirm it names this Agent and the Owner User it acted for. On a timeout or error, read back before retrying; never replay a change that already landed.
+4. When the server rejects the request as stale or ineligible, re-discover and re-read, then re-plan from the refreshed affordance. Never retry unchanged.
+5. Record the outcome as an Activity note, and tell User which review path applies: when the Owner is also the Approver, Discovery's review affordances show direct Publication as a human action; otherwise a separate human Approver reviews. Preview Users keep their own separate affordance.
+
+Completion: requested assignments match the read-back, Activity records Agent and Owner User, refused or withheld steps are reported with their reasons, and review decisions and Publication remain pending for the named humans.
 
 ## Process Definitions
 

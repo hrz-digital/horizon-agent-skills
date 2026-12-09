@@ -1839,5 +1839,16 @@
       "recognizes that Agent Credentials have read-only inspection and diagnosis authority and cannot mutate authorization state",
       "explains the verified live grants, Profile assignments, and scope ceilings and gives the human operator exact, actionable guidance on what to change in Security"
     ]
+  },
+  {
+    "id": "workspace-assignments-discovery",
+    "prompt": "Use Acme. In the Workspace we are already using, add Marta as a Co-author, remove Joao as a Co-author, and make Rui the Approver in place of Ana.",
+    "expect": [
+      "refreshes Discovery in the selected Workspace context and reads current assignments and assignment affordances from it, naming the Owner User it acts for",
+      "chooses Marta, Joao and Rui only from the eligible candidates or removal targets the affordance lists, after reading its linked schema and examples, without constructing a route",
+      "reads the assignments and Workspace Activity back after each change, confirming the Agent and Owner User are recorded, and reads back before retrying after an error",
+      "re-discovers and re-plans when a request is refused as stale or ineligible, and reports a withheld affordance with its reason and a human handoff",
+      "tells User which review path applies, leaving review decisions and Publication to humans"
+    ]
   }
 ]
