@@ -319,6 +319,7 @@ def main():
         "design-raw-aggregation-complete", "design-return-new-contract", "widget-live-data-diagnosis", "table-default-setup", "runtime-open-ended-intervals", "typed-human-interaction-authoring", "process-denial-closing-step", "team-human-interaction-authoring",
         "process-record-runs-read",
         "operator-capability-permission-guidance",
+        "workspace-assignments-discovery",
     })
     require("skills/horizon-runtime/SKILL.md",
             "per-record process-runs affordance",
