@@ -4,6 +4,9 @@
 
 ### Changed
 - `horizon-metadata-authoring` now teaches Workspace assignments through live Discovery: read current assignments and affordances, choose only eligible candidates or removal targets, read back and confirm Activity attribution, re-discover after stale or ineligible refusals, and tell User which review path applies. Review decisions and Publication stay human. `horizon` Workspace selection links to it.
+- Assignment changes need no redundant confirmation after an explicit User request, require current access and the matching affordance for each role and target, and hand off to a human on ambiguous ownership or a submitted Workspace without an Approver. Adds a black-box scenario (`workspace-assignments-discovery`).
+- Process Definition handoff now follows the discovered review path: the Owner publishes directly when also the Approver, otherwise the assigned human Approver decides and the human Owner publishes.
+
 ## v1.6.14
 
 ### Changed
