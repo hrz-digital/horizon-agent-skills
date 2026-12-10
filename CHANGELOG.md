@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.6.17
+
+### Changed
+- Design Briefs that omit interaction outputs or host intents, because Discovery does not state how a Widget emits them, now rely on the brief's coverage statement, and `horizon-design` tells User about any omission that affects the request.
+
 ## v1.6.16
 
 ### Changed
