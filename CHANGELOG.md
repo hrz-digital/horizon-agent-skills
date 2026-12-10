@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.6.16
+
+### Changed
+- `horizon-metadata-authoring` now states that a revision or other concurrency value applies to saves and deletes alike, wherever that action's affordance or schema in current Discovery asks for one.
+
 ## v1.6.15
 
 ### Changed
