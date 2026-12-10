@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.6.18
+
+### Added
+- Report Template authoring guidance follows live Discovery from draft save and expanded HTML through diagnostic previews, boundary inputs, the final PDF and human Publication handoff. Adds the `report-template-authoring` black-box scenario.
+
 ## v1.6.17
 
 ### Changed

@@ -1,10 +1,10 @@
 ---
 name: horizon-metadata-authoring
-description: Propose Horizon Metadata through Workspaces. Use when creating or changing Dashboards, Structures, Fields, Relations, Expressions, Structure Action bindings, Constraints, Data Sources, Pages, Views, Nodes, Semantic, Packages, navigation, Process Definitions, or implementing an Architectural Metadata Ticket.
+description: Propose Horizon Metadata through Workspaces. Use when creating or changing Dashboards, Structures, Fields, Relations, Expressions, Structure Action bindings, Constraints, Data Sources, Pages, Views, Nodes, Semantic, Packages, navigation, Report Templates, Process Definitions, or implementing an Architectural Metadata Ticket.
 compatibility: Requires HSC-owned Agent access through Horizon CLI 1.x and Horizon Discovery contract v1.
 metadata:
   author: hrz-digital
-  version: "1.6.17"
+  version: "1.6.18"
 ---
 
 # Horizon Metadata Authoring
@@ -21,6 +21,7 @@ Read only the sections a focused task needs:
 | Organizing a Page form | [Organize a Page form](references/organize-page-form.md), Structure and Page defaults, Author |
 | Structure navigation icons | Structure and Page defaults, Author |
 | Widgets, Dashboards, Structure headers | Widgets, Dashboard proposals, [Dashboard and Widget authoring](references/dashboard-and-widgets.md), Author |
+| Report Templates | Report Templates, Author |
 | Process Definitions and automation | Process Definitions and the trigger, schedule, notification and Human Interaction sections it needs |
 | Architectural Metadata Tickets | Architectural Metadata Tickets, then the sections for the affected Metadata |
 | Test evidence | Test scenarios |
@@ -157,6 +158,16 @@ Completion: modeling decisions are confirmed, every in-scope Page's default View
 7. Follow [Execution and User testing](../horizon-interview/SKILL.md#execution-and-user-testing): offer manual checks, apply requested adjustments, and revalidate. Submit the completed Workspace only when current Discovery exposes a human-review submission affordance.
 
 Completion: all agreed Metadata changes exist in the selected Workspace, required validation and diff evidence is shown, no server-reported issue remains unresolved including `default_nodes_required` on any in-scope Page, or User has decided how to handle each pre-existing out-of-scope issue, unresolved human Attention is surfaced, and work stops before acknowledgement, approval, or Publication.
+
+## Report Templates
+
+1. In the selected Workspace, follow the current Report Template authoring affordances. Read the linked save schema, syntax rules, examples, render contract and diagnostic catalog. If an affordance is unavailable, report the reason returned by Discovery.
+2. Save the draft with synthetic mock inputs. Use each save issue's location to correct the draft and read it back after saving. Use the discovered `expand` affordance for a quick check of the expanded HTML before paginating.
+3. Render a preview and inspect diagnostics, page order, Section ranges and page text. Inspect page images when you can view them. Use the expanded HTML and page text to investigate when you cannot view images. Fix reported issues, save, and render again until the checks pass.
+4. Repeat the preview with empty inputs where allowed, a large valid input, long text and another supported locale. Check omissions, pagination, clipping and localized output using the returned diagnostics and artifacts.
+5. Request the PDF only on the final render. Check that the PDF agrees with the verified preview, record the cases and final result in Workspace Activity, and follow Author for validation and handoff to the human responsible for Publication.
+
+Completion requires a read-back of the saved draft, evidence from all applicable previews, and a checked final PDF.
 
 ## Workspace assignments
 

@@ -202,6 +202,7 @@ def main():
             "Preserve tree order where meaning depends on sequence",
             "before/after",
             "Completion:")
+    required.add("report-template-authoring")
     required.update({"field-batch-authoring", "field-batch-unavailable", "field-batch-rejected"})
     required.update({
         "test-scenario-new-structure", "test-scenario-fixture-reuse", "test-scenario-cross-scope-rejection",

@@ -22,7 +22,7 @@ Start with your goal. `horizon` connects to the selected Installation and coordi
 | [`horizon-interview`](skills/horizon-interview/SKILL.md) | Clarify complex requirements, agree on a plan, and settle required approvals. |
 | [`horizon-ask-for-guidance`](skills/horizon-ask-for-guidance/SKILL.md) | Ask for read-only modeling advice, explanations of configured behavior, or help using the skills. Invoke this skill explicitly. |
 | [`horizon-design`](skills/horizon-design/SKILL.md) | Prepare Metadata-only Design Briefs for external Dashboard or header design, export existing Widgets, and reconcile returned improvements. |
-| [`horizon-metadata-authoring`](skills/horizon-metadata-authoring/SKILL.md) | Build data models, Pages, Dashboards, Widgets, and automation through a Workspace and human review. |
+| [`horizon-metadata-authoring`](skills/horizon-metadata-authoring/SKILL.md) | Build data models, Pages, Dashboards, Widgets, Report Templates, and automation through a Workspace and human review. |
 | [`horizon-runtime`](skills/horizon-runtime/SKILL.md) | Inspect Dashboards, work with Business Data, run Actions and Processes, handle assigned interactions, and configure or test Installation SMTP. |
 | [`horizon-architecture-analysis`](skills/horizon-architecture-analysis/SKILL.md) | Audit Published Metadata, track architectural concerns, and verify implemented improvements. |
 
@@ -135,7 +135,7 @@ npx skills update
 Install this Skill Set at an exact version:
 
 ```bash
-npx skills add https://github.com/hrz-digital/horizon-agent-skills/archive/refs/tags/v1.6.17.tar.gz --all -g
+npx skills add https://github.com/hrz-digital/horizon-agent-skills/archive/refs/tags/v1.6.18.tar.gz --all -g
 ```
 
 ## Authentication

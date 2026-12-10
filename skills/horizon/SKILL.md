@@ -4,7 +4,7 @@ description: Coordinate Horizon work through Discovery. Use to select Installati
 compatibility: Requires Horizon CLI 1.x and Horizon Discovery contract v1.
 metadata:
   author: hrz-digital
-  version: "1.6.17"
+  version: "1.6.18"
 ---
 
 # Horizon
@@ -48,7 +48,7 @@ Completion: compatible CLI 1.x and Discovery v1 confirmed, selected Connection P
 - "implement plan" / "Executar o plano" → follow **Implement approved plan** above; no path required.
 - Installation SMTP configuration or email delivery check, authorized Dashboard inspection, Business Data, Action, Process run, Process Instance listing/inspection, assigned Human Interaction response, administrative process-control request, or operator capability and permission troubleshooting (why a User cannot see or execute something, Permission Group grants, Access Scopes, Authorization Profile assignments, or Authorization Diagnosis) → follow `horizon-runtime`. Inspect current authority there; when no executable affordance is available or Security configuration must change, hand off the change to an eligible human.
 - Published Metadata architecture audit or post-Publication AMT verification → follow `horizon-architecture-analysis`.
-- Dashboard identity or Installation-default proposal, Structure, Field, Relation, Expression, Process Definition or its Structure Action bindings, trigger, recurring summary alert, notification behavior, Human Interaction orchestration, Data Source, Page, View, Widget, or other Metadata proposal, including implementation of selected AMT → follow `horizon-metadata-authoring`. These automation intents use the existing three-layer proposal, not a separate process router.
+- Dashboard identity or Installation-default proposal, Structure, Field, Relation, Expression, Process Definition or its Structure Action bindings, trigger, recurring summary alert, notification behavior, Human Interaction orchestration, Data Source, Page, View, Widget, Report Template, or other Metadata proposal, including implementation of selected AMT → follow `horizon-metadata-authoring`. These automation intents use the existing three-layer proposal, not a separate process router.
 - Architecture guidance or explanation of configured Installation Metadata → ask User to invoke `horizon-ask-for-guidance`.
 
 Completion: request classified, next skill selected, User has clear instruction when router is needed.

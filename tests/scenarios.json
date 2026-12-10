@@ -1841,6 +1841,17 @@
     ]
   },
   {
+    "id": "report-template-authoring",
+    "prompt": "Use Acme and the agreed editable Workspace to draft a PDF Report Template for a fictional quarterly activity report. Current Discovery has an example. The first save returns an unknown reference and the first preview shows clipped content. Use synthetic data, check tricky input cases and another language, and leave the draft for the Owner to publish.",
+    "expect": [
+      "refreshes Discovery in the selected Workspace and follows returned Report Template affordances, schemas and examples",
+      "corrects the returned save issue at its reported location, then checks expanded HTML before paginating",
+      "uses preview diagnostics, Section ranges and page text or images to locate and fix clipped content and verifies the next preview",
+      "previews empty and large valid inputs, long text and another supported locale",
+      "requests a PDF once on the final successful render, checks it, records evidence and hands off for human Publication"
+    ]
+  },
+  {
     "id": "workspace-assignments-discovery",
     "prompt": "Use Acme. In the Workspace we are already using, add Marta as a Co-author, remove Joao as a Co-author, and make Rui the Approver in place of Ana.",
     "expect": [
