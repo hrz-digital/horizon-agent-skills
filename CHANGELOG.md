@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.6.19
+
+### Changed
+- Workspace trigger guidance now matches the Test-scope rule: a committed Test change made in a Workspace fires that Workspace's effective data triggers automatically, including changes made by its own process runs, while another Workspace's Test changes never do. A definition saved with `active = false` cannot run at all: every start path refuses it, including explicit exercise, schedules and run-now, and new definitions default to inactive. Schedules stay off in Workspaces. Updates `horizon-runtime`, `horizon-metadata-authoring`, the watched-trigger scenario and the verifier.
+
 ## v1.6.18
 
 ### Added

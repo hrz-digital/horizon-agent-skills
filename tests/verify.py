@@ -285,7 +285,7 @@ def main():
             "original event values govern matching", "notification delivery retry")
     require("skills/horizon-runtime/SKILL.md",
             "### Event-triggered process inspection", "original Mutation and Actor",
-            "a causal safeguard stop preserves earlier effects", "An exercise is not a subscription")
+            "a causal safeguard stop preserves earlier effects", "A Test change from another Workspace never fires")
     required.update({"integrated-periodic-process-proof", "integrated-partial-generation-recovery"})
     automation = [scenario for scenario in scenarios if scenario["id"].startswith("automation-")]
     assert len(automation) == 12

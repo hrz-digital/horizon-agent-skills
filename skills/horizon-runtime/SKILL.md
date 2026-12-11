@@ -4,7 +4,7 @@ description: Operate Horizon Business Data and execute runtime Actions and Proce
 compatibility: Requires Horizon CLI 1.x and Horizon Discovery contract v1.
 metadata:
   author: hrz-digital
-  version: "1.6.18"
+  version: "1.6.19"
 ---
 
 # Horizon Runtime
@@ -227,7 +227,7 @@ Discover current trigger outcomes and authorized execution links before explaini
 
 For delayed processing or restart, inspect the original transition evidence and persisted definition snapshot available through the current contract. A later Business Instance value is not evidence of what the earlier event contained. Refresh durable outcomes after uncertain transport or missed live notices before proposing repetition, and track any accepted Process Instance through completion or its stable failure. Inspect unqualified, blocked and stopped outcomes as distinct results; a causal safeguard stop preserves earlier effects and calls for a business-policy review, not blind replay. Keep notification channel retries separate from repeating business work.
 
-In a Workspace, prepare an authorized committed Test transition and use the discovered trigger exercise explicitly. Verify matching and retry outcomes in that Workspace while preserving shared fixtures and fixed Test scope. An exercise is not a subscription, and a shared Test mutation is not evidence that another Workspace automatically ran its draft.
+In a Workspace, prepare an authorized committed Test transition. Its own effective data triggers fire automatically only when the effective draft is `active = true`; new definitions default to inactive. An inactive definition refuses every start, including the discovered trigger exercise. Verify matching and retry outcomes in that Workspace while preserving shared fixtures and fixed Test scope. A Test change from another Workspace never fires this Workspace's triggers, so an explicit exercise is the only way to run them against it.
 
 Completion: original-event provenance, durable admission and execution outcome are reported separately, uncertain or stopped work remains explicit, and any Workspace verification uses current explicit Test affordances.
 
@@ -239,7 +239,7 @@ Exercise a Workspace draft against Test fixtures before Publication, using the s
 2. Start the effective definition explicitly in the Workspace and keep the fixed Test scope for the whole run: queries, mutations, fan-out items, retries, and resumes all stay inside it. A refusal means stop, never a silent switch to published definitions or Real data. Discover each Test effect separately: supported in-platform notifications can be exercised, while unavailable external effects remain explicitly suppressed or untested. Testing designation alone promises no channel support.
 3. When business logic should see someone other than the configurator, select a currently eligible Test User as the logical initiator. Audit still names the actual requester; the selection grants no login, borrows no authority, and cannot reach Real data.
 4. Deliver only to currently eligible test participants through contained in-app means and recheck eligibility at delivery time. Requests that need a human answer additionally require current authentication, Login Access, response eligibility, and Workspace access; plain notification recipients need none of that.
-5. Leave automatic schedules and event subscriptions off while exercising. Use explicit runs or discovered trigger exercises against committed Test transitions; neither subscribes the Workspace globally. Fixtures outlive the run for reuse.
+5. Leave automatic schedules off while exercising. Committed Test changes made in this Workspace, including changes made by its own process runs, fire its active effective data triggers automatically, so expect those starts and keep them in fixed Test scope. An inactive definition refuses every start, explicit runs included. Use explicit runs or discovered trigger exercises for other committed Test transitions; a Workspace never receives another Workspace's Test changes automatically. Fixtures outlive the run for reuse.
 6. Report real failures as failures: a failed item, a refused recipient, or an ineligible participant is evidence, never a silent success. Restart mid-wait and retry failed items to confirm durable progress and continued containment before calling the exercise complete.
 
 A Workspace exercise reports which definition state ran: v0 for a never-published definition, or the last published Version plus the draft Revision for a changed draft. Compare Versions across runs to tell whether the published definition changed; the draft Revision only identifies the saved draft.

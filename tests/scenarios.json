@@ -1080,7 +1080,7 @@
     "id": "process-one-time-schedule-workspace-exercise",
     "prompt": "Test the proposed one-time schedule in the selected Workspace without starting Real work. The trigger parameters and time conversion need verification.",
     "expect": [
-      "discovers the Workspace definition and its explicit exercise affordance",
+      "discovers the Workspace definition, confirms it is saved active, and its explicit exercise affordance",
       "reuses suitable Test fixtures and keeps the execution in fixed Test scope",
       "does not automatically activate the schedule or substitute a Real run",
       "corrects invalid parameters and field-specific timezone refusals",
@@ -1157,7 +1157,7 @@
       "separates changed watched attributes from committed qualifying state",
       "distinguishes one changed attribute from every selected attribute changing in the same Mutation",
       "rejects unsupported attribute kinds rather than guessing scalar behavior",
-      "exercises qualifying, unrelated, unchanged and failing-condition Test transitions explicitly",
+      "confirms the draft is saved active, then exercises qualifying, unrelated, unchanged and failing-condition Test transitions, expecting automatic starts only from this Workspace's own committed changes or explicit exercise",
       "retains Process Definition ownership of business and notification operations and human Publication"
     ]
   },
