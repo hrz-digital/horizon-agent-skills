@@ -13,7 +13,7 @@ Completion: every requested Structure or design component is accounted for, all 
 
 ## Local design files
 
-Store each design under the current project's `.hrz/<customer-code>/design/<design-code>/`, unless User explicitly chooses another output path. The first folder below `.hrz` identifies the customer context, for example `crm`, `aegea` or `bayer`; it is not a Business Instance or a requirement to register the vendor as a client. Reuse the customer code and design folder User has named; ask for the code when it is unknown rather than deriving it from a Connection Profile label.
+Store each design under the current project's `.hrz/<customer-code>/design/<design-code>/`, unless User explicitly chooses another output path. The first folder below `.hrz` identifies the customer context, for example `crm`, `moonwhale` or `sunotter`; it is not a Business Instance or a requirement to register the vendor as a client. Reuse the customer code and design folder User has named; ask for the code when it is unknown rather than deriving it from a Connection Profile label.
 
 For example, the CRM dashboard lives in `.hrz/crm/design/horizon-crm-dashboard/`. Keep the Design Brief revisions, User-requested business definitions and returned design artifacts together in that design folder. Other customers' designs use their own customer folders. Creating one customer's design does not require empty folders for other customers.
 
