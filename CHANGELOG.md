@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.7.0
+
+### Added
+- The release now attaches `horizon-skills.tar.gz` (the `VERSION` file and every skill) and `SHA256SUMS`, which `horizon setup` and `horizon update` download to install and keep the skills current.
+
+### Changed
+- `horizon` and `horizon-runtime` follow the CLI JSON contract: platform requests run with `--json`, responses are judged by `data.httpStatus` in the envelope, and the exit codes (`0` to `7`) are listed with how to handle each. Connection Profile and CLI installation guidance match the new CLI. The verifier and the stub CLI cover the contract.
+
 ## v1.6.19
 
 ### Changed

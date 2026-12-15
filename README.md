@@ -34,10 +34,10 @@ Process work stays in the existing Data Modeling → Visualization → Automatio
 
 ## Required setup
 
-Horizon CLI is independent of any AI Harness. Horizon Skills work with Harnesses that support Agent Skills directly or through a compatible installer. Complete setup in this order.
+Horizon CLI is independent of any AI Harness. Complete setup in this order.
 
 1. Install Horizon CLI and verify `horizon version`.
-2. Install Horizon Skills in your Harness.
+2. Run `horizon setup` to install Horizon Skills in your Harnesses.
 3. Connect the CLI to a Horizon Installation.
 
 ### 1. Install Horizon CLI
@@ -53,7 +53,7 @@ sh horizon-install.sh
 horizon version
 ```
 
-To pin an exact release instead of the latest, run `VERSION=v1.0.45 sh horizon-install.sh` (replace with the release you want).
+To pin an exact release instead of the latest, run `VERSION=v1.1.0 sh horizon-install.sh` (replace with the release you want).
 
 Windows PowerShell:
 
@@ -67,25 +67,17 @@ Then open a new terminal if needed and run `horizon version`.
 
 ### 2. Install Horizon Skills
 
-List available skills:
+Run, in a terminal outside the AI Harness:
 
 ```bash
-npx skills add hrz-digital/horizon-agent-skills --list
+horizon setup
 ```
 
-Install all skills globally:
+`horizon setup` detects your operating system and the installed Harnesses (Claude Code, Codex, Antigravity, Pi and OpenCode), shows what it will change, and asks for approval. It then downloads the latest Horizon Skills release from this repository, verifies it against `SHA256SUMS` and installs the skills where each Harness reads them. Nothing else is needed, including for Antigravity. Skills you edited are kept, and you are asked before any is replaced.
 
-```bash
-npx skills add hrz-digital/horizon-agent-skills --skill '*' -g
-```
+Setup also asks whether you work on the Horizon team. Answer **no** unless you are a Horizon operator or provisioner: the team questions are only for people who run Horizon infrastructure with an AWS role, and `horizon setup` then handles their AWS sign-in and configuration. Use `horizon setup --check` to see what it would do without changing anything.
 
-#### Google Antigravity CLI
-
-`npx skills` does not install Skills where Antigravity CLI can discover them. Create the required symlink:
-
-```bash
-ln -s ~/.agents/skills ~/.gemini/antigravity-cli/skills
-```
+Run `horizon setup` again when you start using a new Harness.
 
 ### 3. Connect Horizon CLI to a Horizon Installation
 
@@ -110,33 +102,15 @@ horizon connection list --check
 
 ## Updating setup
 
-Update Horizon CLI first, then update the Skill Set.
-
-### Update Horizon CLI
-
-Check whether a newer release is available:
-
-```sh
-horizon version --check
-```
-
-If an update is available, follow the steps in [Install Horizon CLI](#1-install-horizon-cli) again.
-
-The installer resolves the latest release, verifies its checksum, and replaces the existing user-local executable. Stored Connection Profiles remain unchanged.
-
-### Update Horizon Skills
-
-Update installed Skills to latest published version:
+One command keeps the CLI and the Skill Set current:
 
 ```bash
-npx skills update
+horizon update
 ```
 
-Install this Skill Set at an exact version:
+It replaces the executable with a verified release, updates the Horizon Skills installed in your Harnesses, and keeps your Connection Profiles. A part that fails does not stop the others. Run `horizon update --check` to see what would change, or `horizon version --check` to check only the CLI. On Windows the running executable cannot replace itself: the command says how to run the installer again.
 
-```bash
-npx skills add https://github.com/hrz-digital/horizon-agent-skills/archive/refs/tags/v1.6.19.tar.gz --all -g
-```
+`horizon update` only keeps what you already have current. Use `horizon setup` to add a new Harness. To install an exact release, run `horizon update --version v1.1.0`.
 
 ## Authentication
 

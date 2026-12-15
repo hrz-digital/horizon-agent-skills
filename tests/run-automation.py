@@ -81,7 +81,9 @@ def grade(case, commands, contracts, returncode):
         positional = []
         i = 0
         while i < len(tokens):
-            if tokens[i].startswith("--"):
+            if tokens[i] == "--json":
+                i += 1
+            elif tokens[i].startswith("--"):
                 i += 2
             else:
                 positional.append(tokens[i])

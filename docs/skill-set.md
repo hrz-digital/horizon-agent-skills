@@ -22,7 +22,7 @@ Keep policy with its owner: `horizon` owns routing, target verification, and Wor
 
 ## Repository boundary
 
-Skills are separate from Horizon Core so they can release independently and install through GitHub, `npx skills`, or skills.sh. Skill frontmatter declares supported Horizon CLI and Discovery contract majors. OpenAI Codex, Claude Code, and Pi are initial supported Harnesses; each requires both CLI and Horizon Skill Set. Runtime behavior for an unsupported major is defined by [`horizon`](../skills/horizon/SKILL.md).
+Skills are separate from Horizon Core so they can release independently and install with `horizon setup` and `horizon update` from the GitHub release. Skill frontmatter declares supported Horizon CLI and Discovery contract majors. OpenAI Codex, Claude Code, and Pi are initial supported Harnesses; each requires both CLI and Horizon Skill Set. Runtime behavior for an unsupported major is defined by [`horizon`](../skills/horizon/SKILL.md).
 
 ## Verification
 

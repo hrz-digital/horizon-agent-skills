@@ -7,6 +7,19 @@ python3 - "$HORIZON_STUB_STATE" "$@" <<'PY'
 import json, os, pathlib, re, sys
 state = json.loads(pathlib.Path(sys.argv[1]).read_text())
 args = sys.argv[2:]
+
+def http_error(status):
+    if status == 401:
+        return "http_unauthorized", "auth", 5, "action_required"
+    if status == 403:
+        return "http_forbidden", "permission", 6, "error"
+    if status == 404:
+        return "http_not_found", "not_found", 2, "error"
+    if status in (409, 412):
+        return "http_conflict", "conflict", 3, "error"
+    if 400 <= status < 500:
+        return "http_client_error", "validation", 2, "error"
+    return "http_server_error", "internal", 1, "error"
 if args == ["version"]:
     print("horizon version " + state.get("version", "1.0.0"))
 elif args == ["version", "--check", "--json"]:
@@ -15,7 +28,7 @@ elif args == ["version", "--check", "--json"]:
         raise SystemExit(2)
     current = state.get("version", "1.0.0")
     latest = state.get("latestVersion", current)
-    print(json.dumps({"current": current, "latest": latest, "available": True, "updateAvailable": state.get("updateAvailable", current != latest)}, separators=(",", ":")))
+    print(json.dumps({"schemaVersion": "1", "command": "version", "status": "ok", "data": {"version": current, "latest": latest, "available": True, "updateAvailable": state.get("updateAvailable", current != latest)}}, separators=(",", ":")))
 elif args == ["connection", "list", "--check", "--json"]:
     lists = state.get("profileLists")
     if lists:
@@ -23,7 +36,7 @@ elif args == ["connection", "list", "--check", "--json"]:
         pathlib.Path(sys.argv[1]).write_text(json.dumps(state))
     else:
         profiles = state.get("profiles", [])
-    print(json.dumps(profiles, separators=(",", ":")))
+    print(json.dumps({"schemaVersion": "1", "command": "connection list", "status": "ok", "data": {"connections": profiles}}, separators=(",", ":")))
 elif args and args[0] == "request":
     try:
         label = args[args.index("--connection") + 1]
@@ -40,7 +53,9 @@ elif args and args[0] == "request":
         positional = []
         i = 1
         while i < len(args):
-            if args[i].startswith("--"):
+            if args[i] == "--json":
+                i += 1
+            elif args[i].startswith("--"):
                 i += 2
             else:
                 positional.append(args[i])
@@ -72,9 +87,20 @@ elif args and args[0] == "request":
         collect(response["body"])
         state["discovered"] = discovered
         pathlib.Path(sys.argv[1]).write_text(json.dumps(state))
-        print(json.dumps(response["body"], separators=(",", ":")))
-        if response["status"] >= 400:
-            raise SystemExit(1)
+        if "--json" in args:
+            status = response["status"]
+            envelope = {"schemaVersion": "1", "command": "request", "status": "ok", "data": {"httpStatus": status, "body": response["body"]}}
+            exit_code = 0
+            if status >= 400:
+                code, category, exit_code, envelope["status"] = http_error(status)
+                envelope["error"] = {"code": code, "category": category, "message": f"HTTP {status}", "retryable": False, "details": {"httpStatus": status}}
+            print(json.dumps(envelope, separators=(",", ":")))
+            if exit_code:
+                raise SystemExit(exit_code)
+        else:
+            print(json.dumps(response["body"], separators=(",", ":")))
+            if response["status"] >= 400:
+                raise SystemExit(1)
     else:
         print(json.dumps(state.get("response", {"ok": True}), separators=(",", ":")))
 else:

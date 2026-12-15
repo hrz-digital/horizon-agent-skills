@@ -376,6 +376,8 @@ def main():
         for path, success in [(hidden, False), ("/discovery", True), (linked + "/sample", True)]:
             response = subprocess.run([stub, "request", "--connection", "Acme", "GET", path], env=environment, text=True, capture_output=True)
             assert (response.returncode == 0) == success, response.stderr
+        enveloped = subprocess.run([stub, "request", "--connection", "Acme", "GET", "/discovery", "--json"], env=environment, text=True, capture_output=True)
+        assert enveloped.returncode == 0 and json.loads(enveloped.stdout)["data"]["httpStatus"] == 200, enveloped.stderr
 
     for scenario in scenarios:
         if "stub" not in scenario:
@@ -389,20 +391,21 @@ def main():
             )
             assert version_check.returncode == 0, scenario["id"]
             status = json.loads(version_check.stdout)
-            assert set(status) == {"current", "latest", "available", "updateAvailable"}, scenario["id"]
+            assert status["schemaVersion"] == "1" and status["command"] == "version", scenario["id"]
+            assert set(status["data"]) == {"version", "latest", "available", "updateAvailable"}, scenario["id"]
             result = subprocess.run(
                 [stub, "connection", "list", "--check", "--json"],
                 env={"HORIZON_STUB_STATE": str(state)}, text=True, capture_output=True,
             )
             assert result.returncode == 0, scenario["id"]
             expected = scenario["stub"].get("profiles", scenario["stub"].get("profileLists", [[]])[0])
-            assert json.loads(result.stdout) == expected
+            assert json.loads(result.stdout)["data"]["connections"] == expected
             if len(scenario["stub"].get("profileLists", [])) > 1:
                 result = subprocess.run(
                     [stub, "connection", "list", "--check", "--json"],
                     env={"HORIZON_STUB_STATE": str(state)}, text=True, capture_output=True,
                 )
-                assert json.loads(result.stdout) == scenario["stub"]["profileLists"][1]
+                assert json.loads(result.stdout)["data"]["connections"] == scenario["stub"]["profileLists"][1]
 
 
 if __name__ == "__main__":

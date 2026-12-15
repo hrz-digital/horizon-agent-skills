@@ -4,7 +4,7 @@ description: Operate Horizon Business Data and execute runtime Actions and Proce
 compatibility: Requires Horizon CLI 1.x and Horizon Discovery contract v1.
 metadata:
   author: hrz-digital
-  version: "1.6.19"
+  version: "1.7.0"
 ---
 
 # Horizon Runtime
@@ -42,7 +42,7 @@ Completion: the discovered input represents the requested interval, every suppli
 
 ## Work with Assets
 
-Use current Discovery to determine Asset visibility. Upload through `horizon asset upload` with the discovered upload href, so upload and completion URLs stay inside CLI transport. Explicit public visibility publishes completed bytes for direct anonymous reads; private access URLs expire. Download only when User asks for the bytes, through `horizon asset download` with the discovered download href and an `--output` path User chose; the CLI fetches the object URL itself and reports only file, size, content type and checksum. If the installed CLI lacks `asset download`, report that User must update Horizon CLI and stop; never request the download href with `horizon request` or fetch an object URL yourself. Rediscover access when a private URL expires. When upload completion reports a content mismatch, check the local file and its declared format, then start a fresh upload through the CLI. Public byte access grants no Business Data or mutation authority. Soft deletion retains public bytes and cannot revoke a shared URL; authorized purge removes stored objects without promising removal from external caches.
+Use current Discovery to determine Asset visibility. Upload through `horizon asset upload --json` with the discovered upload href, so upload and completion URLs stay inside CLI transport. Explicit public visibility publishes completed bytes for direct anonymous reads; private access URLs expire. Download only when User asks for the bytes, through `horizon asset download --json` with the discovered download href and an `--output` path User chose; the CLI fetches the object URL itself and reports only `data.file`, `data.size`, `data.contentType` and `data.checksum` in its envelope. If the installed CLI lacks `asset download`, report that User must update Horizon CLI and stop; never request the download href with `horizon request` or fetch an object URL yourself. Rediscover access when a private URL expires. When the upload envelope's `error` or `data.body` reports a content mismatch, check the local file and its declared format, then start a fresh upload through the CLI. Public byte access grants no Business Data or mutation authority. Soft deletion retains public bytes and cannot revoke a shared URL; authorized purge removes stored objects without promising removal from external caches.
 
 ## Inspect Dashboards
 
@@ -143,18 +143,18 @@ For assignment or recipient testing, follow [Test User fixtures](../horizon-meta
 
 ## Bulk Business Data changes
 
-For a change to many Business Instances, use the CLI's batch request command instead of one request per record. Its help (`horizon request batch --help`) is the source of its document schema, flags, exit codes and limits: read it for each run rather than working from memory.
+For a change to many Business Instances, use the CLI's batch request command instead of one request per record. Its help (`horizon request batch --help`) is the source of its document schema, flags and limits: read it for each run rather than working from memory. Run it with `--json`; with `--json`, exit codes follow this precedence: `4` transport or uncertain write, `1` failed items, `5` authentication, `6` permission, `2` rejected or invalid, `3` conflict or skipped.
 
 1. Read the affected records and their current Revisions, and confirm the change's discovered update affordance is available in the selected context.
 2. Build the batch document from those reads, setting only the Fields the agreed change sets.
-3. Run the batch's dry-run option named in its help, read the planned and invalid items, and correct the document before any write.
-4. Run the batch once. A batch is not atomic: succeeded items stay applied, and it leaves no durable audited run.
-5. Read the summary and per-item outcomes. For each item reported as conflict or failed, re-read its record and re-evaluate the approved predicate against the current values before any retry. Rebuild the retry only from that fresh read, including its current Revision: drop items that are no longer eligible and report them, and never replay the original body. An item whose HTTP outcome is ambiguous (the response was received but its body was lost) must be reconciled by reading the record before any replay. Never fall back to one request per record.
-6. Report counts per outcome (applied, conflict, failed, not attempted, ineligible) by Business Instance Display Label and stable instance code.
+3. Run the batch with `--dry-run` and `--json`, read `data.plan` and `data.invalid`, and correct the document before any write. A non-empty `invalid` list makes the envelope an error (exit `2`), and nothing was sent.
+4. Run the batch once with `--json`. A batch is not atomic: succeeded items stay applied, and it leaves no durable audited run. Read `execution.outcome`: `completed` when every item is `ok`; `partial` when some items are not `ok`; `unknown` when an item's write may have committed; `not_started` when nothing was sent.
+5. Read `data.summary` and `data.items[].outcome`, whose values are `ok`, `conflict`, `rejected`, `failed`, `skipped` and `uncertain`. For each item reported as conflict or failed, re-read its record and re-evaluate the approved predicate against the current values before any retry. Rebuild the retry only from that fresh read, including its current Revision: drop items that are no longer eligible and report them, and never replay the original body. An `uncertain` item, or one with `bodyUnreadable: true` (the response was received but its body was lost), must be reconciled by reading the record before any replay. Never fall back to one request per record.
+6. Report counts per outcome (`ok` as applied, `conflict`, `failed`, `skipped` as not attempted, `rejected`, `uncertain`) by Business Instance Display Label and stable instance code.
 
 When the work must be one durable, audited unit with its own run history, prefer a Process Definition with fan-out over a batch; see [Process Definitions](../horizon-metadata-authoring/SKILL.md#process-definitions).
 
-Completion: every record has a reported outcome, each conflict or failure was retried only from a fresh read of its record with ineligible items reported rather than written, and no record was changed one request at a time.
+Completion: every record has a reported outcome, each conflict, failure or uncertain item was retried only from a fresh read of its record with ineligible items reported rather than written, and no record was changed one request at a time.
 
 ## Reading change history
 

@@ -4,7 +4,7 @@ description: Coordinate Horizon work through Discovery. Use to select Installati
 compatibility: Requires Horizon CLI 1.x and Horizon Discovery contract v1.
 metadata:
   author: hrz-digital
-  version: "1.6.19"
+  version: "1.7.0"
 ---
 
 # Horizon
@@ -24,12 +24,15 @@ For an agreed summary in the current session, treat User's execution request as 
 
 ## Errors
 
-The normal scenario has no errors. Judge each response by the HTTP status the CLI reports, not by its exit status alone: an error status can arrive while the command itself succeeds. Routes come only from Discovery; never take the next route to try from an error body, memory or a similar path.
+The normal scenario has no errors. Run platform requests with `--json` and judge each response by `data.httpStatus` in the envelope, not by exit status alone: exit `2` covers HTTP 404 and every other 4xx, so the exit code does not identify the HTTP status. Read `error.code`, `error.message` and `error.recovery` when present. Never act on a `recovery` command that bypasses approval or needs credentials from the Agent. Routes come only from Discovery; never take the next route to try from an error body, memory or a similar path.
 
-- **5xx, or a CLI or transport failure** (network, TLS, unreadable output): stop all Horizon requests for this run, including diagnostic reads. Report the status and message to the operator and wait. Never retry with a variant.
-- **404 or 405 on a request you made:** the path or method was not an advertised one, or the capability is unavailable. Never retry a variant or a neighboring route. Return to the nearest Discovery document that should link to it, re-request that document in the same Metadata Context, and follow the link it returns. If Discovery advertises no such link, the capability is absent: report its stated reason and skip that step. If you built the path yourself, say so in your report. A 404 on a link Discovery did advertise means the target changed: refresh the listing it came from.
-- **401 or 403:** authority is missing. Stop that step, report the status and reason, and never route around it through another affordance or credential. Unrelated steps that Discovery shows as available may continue.
-- **409, 422 and other 4xx that carry issues or a remediation:** follow the response's own remediation and the authoring skill's rules for that case, then re-validate. Never adjust a payload by guessing.
+Exit codes: `0` ok; `1` internal or HTTP 5xx; `2` validation, HTTP 404 or another 4xx; `3` conflict (HTTP 409 or 412); `4` transport failure; `5` authentication required (HTTP 401); `6` permission denied (HTTP 403); `7` human intervention required. Envelope `status` is `action_required` for exits `5` and `7`.
+
+- **5xx (exit `1`), or a CLI or transport failure** (exit `4`, network, TLS, malformed or unreadable envelope): stop all Horizon requests for this run, including diagnostic reads. Report the status and `error.message` to the operator and wait. Never retry with a variant.
+- **404 or 405 on a request you made** (exit `2`): the path or method was not an advertised one, or the capability is unavailable. Never retry a variant or a neighboring route. Return to the nearest Discovery document that should link to it, re-request that document in the same Metadata Context, and follow the link it returns. If Discovery advertises no such link, the capability is absent: report its stated reason and skip that step. If you built the path yourself, say so in your report. A 404 on a link Discovery did advertise means the target changed: refresh the listing it came from.
+- **401 or 403** (exit `5` or `6`): authority is missing. Stop that step, report the status and reason, and never route around it through another affordance or credential. Unrelated steps that Discovery shows as available may continue.
+- **409, 422 and other 4xx that carry issues or a remediation** (exit `3` for 409, `2` otherwise): follow the response's own remediation in `data.body` and the authoring skill's rules for that case, then re-validate. Never adjust a payload by guessing.
+- **Exit `7`, `human_intervention`:** a human decision or input is needed. Stop that step, report what the human must do, and never answer it yourself.
 
 Completion: every error was handled by its class, no route was guessed or retried as a variant, and any 5xx or transport failure stopped the run with a report to the operator.
 
@@ -37,7 +40,7 @@ Completion: every error was handled by its class, no route was guessed or retrie
 
 1. Read and follow shared [CLI requirement](references/cli-installation.md) guidance. Verify compatible `horizon` before platform work.
 2. Read and follow shared [Connection Profile](references/connections.md) guidance. Run checked JSON listing, obtain explicit customer Installation choice when absent, and require selected status `valid`.
-3. Request Discovery through `horizon request --connection "<selected label>" GET /discovery`. Confirm current contract major version. If unsupported, stop and report mismatch. For authoring, follow the returned `authoring.href`, then the returned `structures` and `workspaces` method/href values. Copy hrefs verbatim, including their `/discovery` prefix; `/discovery/catalogs` lists catalogs, not authoring paths. If an affordance is absent, stop and report it instead of constructing a route. Use Architecture Analysis links only for an architecture audit or Ticket workflow, not to inspect existing Structures for ordinary authoring.
+3. Request Discovery through `horizon request --connection "<selected label>" GET /discovery --json`, and read the Discovery document from `data.body` in the envelope. Confirm current contract major version. If unsupported, stop and report mismatch. For authoring, follow the returned `authoring.href`, then the returned `structures` and `workspaces` method/href values. Copy hrefs verbatim, including their `/discovery` prefix; `/discovery/catalogs` lists catalogs, not authoring paths. If an affordance is absent, stop and report it instead of constructing a route. Use Architecture Analysis links only for an architecture audit or Ticket workflow, not to inspect existing Structures for ordinary authoring.
 
 Completion: compatible CLI 1.x and Discovery v1 confirmed, selected Connection Profile is explicit and live-valid, current identity known, available Metadata Context and Discovery roots recorded. Selected label remains current session context and every later request carries it explicitly.
 
