@@ -554,7 +554,7 @@
     "id": "package-asset-upload-journey",
     "prompt": "Register a new GeoJSON file and a new font file as shared Package assets.",
     "expect": [
-      "uploads new fonts and GeoJSON files only through `horizon metadata asset upload`",
+      "uploads new fonts and GeoJSON files only through `horizon asset metadata-upload`",
       "takes the upload href and the contract JSON payload from current Discovery, never from memory",
       "builds --declare only from the domain fields of the schema named by the affordance",
       "stops before acknowledgement, approval, or Publication",

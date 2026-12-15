@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.8.0
+
+### Changed
+- Skills follow the new Horizon CLI command surface. Metadata Asset uploads now use `horizon asset metadata-upload`. The README states that public skills never need AWS credentials.
+
 ## v1.7.0
 
 ### Added

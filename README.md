@@ -75,7 +75,7 @@ horizon setup
 
 `horizon setup` detects your operating system and the installed Harnesses (Claude Code, Codex, Antigravity, Pi and OpenCode), shows what it will change, and asks for approval. It then downloads the latest Horizon Skills release from this repository, verifies it against `SHA256SUMS` and installs the skills where each Harness reads them. Nothing else is needed, including for Antigravity. Skills you edited are kept, and you are asked before any is replaced.
 
-Setup also asks whether you work on the Horizon team. Answer **no** unless you are a Horizon operator or provisioner: the team questions are only for people who run Horizon infrastructure with an AWS role, and `horizon setup` then handles their AWS sign-in and configuration. Use `horizon setup --check` to see what it would do without changing anything.
+Setup also asks whether you work on the Horizon team. Answer **no** unless you are a Horizon operator or provisioner: only people who run Horizon infrastructure with an AWS role need AWS sign-in, and `horizon setup` then handles it for them. Public Horizon Skills never need AWS credentials. Use `horizon setup --check` to see what it would do without changing anything.
 
 Run `horizon setup` again when you start using a new Harness.
 

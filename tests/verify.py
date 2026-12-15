@@ -59,7 +59,7 @@ def main():
         "skills/horizon-metadata-authoring/SKILL.md", "Reuse an existing Widget", "when", "notWhen", "mock", "usages",
         "pinned immutable versions", "inherit the platform default", "ready before measurement",
         "Blocked third-party requests must still render", "never third-party downloads",
-        "horizon metadata asset upload", "Register a new font or a new GeoJSON",
+        "horizon asset metadata-upload", "Register a new font or a new GeoJSON",
         "the schema it names", "Never take the href or the payload shape from memory",
         "font descriptors and attribution from the discovered asset contract",
         "authoring-conventions.md",
