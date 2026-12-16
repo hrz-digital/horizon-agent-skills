@@ -73,11 +73,11 @@ Run, in a terminal outside the AI Harness:
 horizon setup
 ```
 
-`horizon setup` detects your operating system and the installed Harnesses (Claude Code, Codex, Antigravity, Pi and OpenCode), shows what it will change, and asks for approval. It then downloads the latest Horizon Skills release from this repository, verifies it against `SHA256SUMS` and installs the skills where each Harness reads them. Nothing else is needed, including for Antigravity. Skills you edited are kept, and you are asked before any is replaced.
+Run it once on each computer. `horizon setup` detects your operating system and the installed Harnesses (Claude Code, Codex, Antigravity, Pi and OpenCode), then downloads the latest Horizon Skills release from this repository, verifies it against `SHA256SUMS` and installs the skills where each Harness reads them. Nothing else is needed, including for Antigravity. Skills you edited are kept, and you are asked before any is replaced.
 
-Setup also asks whether you work on the Horizon team. Answer **no** unless you are a Horizon operator or provisioner: only people who run Horizon infrastructure with an AWS role need AWS sign-in, and `horizon setup` then handles it for them. Public Horizon Skills never need AWS credentials. Use `horizon setup --check` to see what it would do without changing anything.
+The first time, setup asks how you will use Horizon. Choose **Platform User**: it installs the Horizon Skills and you are ready. **Horizon Staff** is only for people at HRZ Digital who run Horizon infrastructure with a Horizon AWS sign-in. Public Horizon Skills never need AWS credentials. When setup finishes, it shows your choice and the versions installed. Use `horizon setup --check` to see what it would do without changing anything.
 
-Run `horizon setup` again when you start using a new Harness.
+You do not run setup again: `horizon update` keeps everything current, including the skills for a Harness you start using later.
 
 ### 3. Connect Horizon CLI to a Horizon Installation
 
@@ -110,7 +110,7 @@ horizon update
 
 It replaces the executable with a verified release, updates the Horizon Skills installed in your Harnesses, and keeps your Connection Profiles. A part that fails does not stop the others. Run `horizon update --check` to see what would change, or `horizon version --check` to check only the CLI. On Windows the running executable cannot replace itself: the command says how to run the installer again.
 
-`horizon update` only keeps what you already have current. Use `horizon setup` to add a new Harness. To install an exact release, run `horizon update --version v1.1.0`.
+It also installs the Horizon Skills for a Harness you started using since setup, and restores damaged skill files without touching your own edits. To install an exact release, run `horizon update --version v1.1.0`.
 
 ## Authentication
 
