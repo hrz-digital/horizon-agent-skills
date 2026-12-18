@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.8.1
+
+### Changed
+- Clarified Security and Access Scope guidance in `horizon-metadata-authoring` and `horizon-runtime`: Agents can author all supporting User and Primary Structure Relations in a Workspace so Horizon Staff only saves the Access Scope rule itself; aligned authorization inspection with the 5 explicit operations, single Profile per standard User, Primary-only Scope definition, and verifying both allowed and denied cases after human Security changes.
+
 ## v1.8.0
 
 ### Changed

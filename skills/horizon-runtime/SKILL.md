@@ -4,7 +4,7 @@ description: Operate Horizon Business Data and execute runtime Actions and Proce
 compatibility: Requires Horizon CLI 1.x and Horizon Discovery contract v1.
 metadata:
   author: hrz-digital
-  version: "1.8.0"
+  version: "1.8.1"
 ---
 
 # Horizon Runtime
@@ -166,14 +166,14 @@ Operators frequently ask about capability and permission issues—such as why a 
 
 Never guess effective permissions from memory or Metadata alone. Follow current Discovery's read-only authorization inspection affordances to inspect the live Installation's authorization state:
 
-- **Capabilities:** what platform and Structure capabilities exist and what they govern.
-- **Permission Groups and their grants:** which capabilities each Group grants and any grant-level limits.
-- **Authorization Profiles:** which Permission Groups and Access Scopes a Profile combines, and its sign-in application restrictions.
-- **Access Scopes and their rules:** which Structures are scoped, which rule applies, and the resulting scope ceiling.
-- **User Profile assignments:** which Authorization Profiles (and User-level links referenced by Access Scope rules) are assigned to the target User.
+- **Capabilities & operations:** what Business (Primary and owned Secondary Structures) and System (platform Structures) capabilities exist, and which of the 5 explicit operations (`read`, `create`, `update`, `delete`, `execute`) apply. `read` also controls visibility, and CRUD is granular (`update` never implies `delete`).
+- **Permission Groups and their grants:** reusable capability bundles composed by Profiles (never assigned directly to Users); each direct grant carries one capability, one operation, and one explicit Access Scope ceiling.
+- **Authorization Profiles:** which Permission Groups a Profile combines and its sign-in application restrictions. Each standard User holds at most one Profile.
+- **Access Scopes and their rules:** defined only on Primary Structures (owned Secondary Structures follow their Primary root's boundary), using field rules or User-linked relation rules.
+- **User Profile assignment:** the single Authorization Profile (and any User-level links referenced by Access Scope rules) assigned to the target User.
 - **Authorization Diagnosis:** when available for the target User and Business Instance or operation, run live diagnosis to observe the effective outcome rather than inferring it.
 
-Agent Credentials hold read-only inspection and diagnosis authority here—they cannot mutate authorization state (Permission Groups, Authorization Profiles, Access Scopes, User Profile assignments, or User-level scope links). After verifying the live grants, Profile assignments, and scope ceilings through Discovery, explain what is currently granted or missing and give the human operator exact, actionable guidance on what to change in Security.
+Agent Credentials hold read-only inspection and diagnosis authority here—they cannot mutate authorization state (Permission Groups, Authorization Profiles, Access Scopes, User Profile assignments, or User-level scope links). After verifying the live grants, Profile assignment, and scope ceilings through Discovery, explain what is currently granted or missing, give the human operator exact, actionable guidance on what to change in Security, and verify both an allowed record and a denied record after the change.
 
 ### Explaining missing visibility
 
