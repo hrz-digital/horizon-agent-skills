@@ -1,10 +1,10 @@
 ---
 name: horizon-runtime
-description: Operate Horizon Business Data and execute runtime Actions and Process runs through Discovery. Use authorized Dashboard inspection, listing, reading, creating, updating, deleting, restoring, relating, querying, exporting, following, acting on Business Instances, starting published Process Definitions, listing and inspecting Process Instances, answering assigned Human Interactions, reassigning pending requests, inspecting response deadlines, investigating capabilities, permissions, and Authorization Diagnosis, or configuring and testing Installation SMTP servers.
+description: Operate Horizon Business Data and execute runtime Actions and Process runs through Discovery. Use authorized Dashboard inspection, listing, reading, creating, updating, deleting, restoring, relating, querying, exporting, following, acting on Business Instances, starting published Process Definitions, listing and inspecting Process Instances, answering assigned Human Interactions, reassigning pending requests, inspecting response deadlines, investigating capabilities, permissions, and Authorization Diagnosis, administering business and Test Users, or configuring and testing Installation SMTP servers.
 compatibility: Requires Horizon CLI 1.x and Horizon Discovery contract v1.
 metadata:
   author: hrz-digital
-  version: "1.8.2"
+  version: "1.9.0"
 ---
 
 # Horizon Runtime
@@ -173,13 +173,25 @@ Never guess effective permissions from memory or Metadata alone. Follow current 
 - **User Profile assignment:** the single Authorization Profile (and any User-level links referenced by Access Scope rules) assigned to the target User.
 - **Authorization Diagnosis:** when available for the target User and Business Instance or operation, run live diagnosis to observe the effective outcome rather than inferring it.
 
-Agent Credentials hold read-only inspection and diagnosis authority here—they cannot mutate authorization state (Permission Groups, Authorization Profiles, Access Scopes, User Profile assignments, or User-level scope links). After verifying the live grants, Profile assignment, and scope ceilings through Discovery, explain what is currently granted or missing, give the human operator exact, actionable guidance on what to change in Security, and verify both an allowed record and a denied record after the change.
+Agent Credentials hold read-only inspection and diagnosis authority over authorization state: they never create, change or delete Permission Groups, Permission Grants, Authorization Profiles, Access Scopes, Access Scope rules or User-level scope links. Assigning an existing Profile to a business User is User administration, covered below. After verifying the live grants, Profile assignment, and scope ceilings through Discovery, explain what is currently granted or missing, give the human operator exact, actionable guidance on what to change in Security, and verify both an allowed record and a denied record after the change.
 
 ### Explaining missing visibility
 
 When User cannot see a Business Instance they expect, or sees fewer than expected, explain it from current Discovery's Authorization Diagnosis rather than guessing. Diagnosis is available to HSC-owned Agents and returns an outcome with the Access Scope and its Semantic. `outside_scope` means the Group grants the capability but the Business Instance is outside the Access Scope; for a rule that limits a Primary Structure to the records linked on the User (such as a support manager's `clients`), say the record is not among the records linked to that User, and that its Secondary records (such as tickets) follow it. `grant_missing`, `profile_missing` and the other outcomes mean something else; report the outcome as returned. Links on the User and Access Scope rules are changed by a human HSA or HSC; an Agent recommends the change and never replaces Access Scope rules itself. Never describe other Users' records you cannot see.
 
 Completion: live authorization state and any Authorization Diagnosis verified through Discovery; effective grants and scope ceilings explained; any required Security change routed to a human HSA or HSC with exact, actionable guidance.
+
+## Administering Users
+
+An Agent administers business Users and Test Users with its Owner User's authority, through the User administration affordances current Discovery returns: create and update a User, enable or change Platform Access and Login Access, require a new password or corporate link, reset the MFA device, and assign an existing Authorization Profile. Use only the affordances present; an absent one means the Owner lacks the authority, so report it and hand off to an eligible human.
+
+- Treat each User change as a Business Data mutation: confirm the exact Users, values and intent with User first, send the discovered revision, and read the User back after the write.
+- Administer `standard` Users only. Never create, promote or change an HSA or HSC User, and never change the Owner User the Agent acts for. Report the `agent_governance` refusal instead of retrying another way.
+- Never send a password. Enable Platform Access and tell User that the person completes First access from their email; a mailbox nobody reads leaves that User unable to sign in.
+- Choose a Profile from the existing ones. When no Profile fits, recommend the Security change to a human instead of making one.
+- Mark a User created for testing as a Test User, and use fictional names and addresses that cannot reach a real person.
+
+Completion: each change confirmed, written and read back; refused or unavailable changes reported with their reason; any First access the person must complete is named.
 
 ## Independent Action starts for a selection
 

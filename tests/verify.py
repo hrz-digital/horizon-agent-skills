@@ -321,7 +321,11 @@ def main():
         "process-record-runs-read",
         "operator-capability-permission-guidance",
         "workspace-assignments-discovery",
+        "test-user-preparation",
     })
+    require("skills/horizon-runtime/SKILL.md", "## Administering Users", "standard` Users only", "Never send a password", "completes First access")
+    require("skills/horizon/SKILL.md", "User administration (creating or updating business and Test Users")
+    require("skills/horizon-metadata-authoring/SKILL.md", "Administering Users](../horizon-runtime/SKILL.md#administering-users)")
     require("skills/horizon-runtime/SKILL.md",
             "per-record process-runs affordance",
             "with Secondary records following their owner's boundary",
