@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.8.2
+
+### Changed
+- The README installs Horizon CLI on macOS/Linux with one line, `curl ... -o horizon-install.sh && sh horizon-install.sh`, which works when pasted into a terminal.
+
 ## v1.8.1
 
 ### Changed

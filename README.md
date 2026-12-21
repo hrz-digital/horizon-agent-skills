@@ -44,14 +44,13 @@ Horizon CLI is independent of any AI Harness. Complete setup in this order.
 
 Horizon CLI is published by HRZ Digital, the publisher of this Skill Set. Its only official source is `https://platform.hrz.digital/cli`; each release is under `releases/<version>/` with a `horizon_<version>_SHA256SUMS` checksum file, and the installer verifies the archive against it before installing.
 
-macOS/Linux. Download the installer, review it, then run it:
+macOS/Linux:
 
 ```sh
-curl -fsSL https://platform.hrz.digital/cli/install.sh -o horizon-install.sh
-less horizon-install.sh
-sh horizon-install.sh
-horizon version
+curl -fsSL https://platform.hrz.digital/cli/install.sh -o horizon-install.sh && sh horizon-install.sh
 ```
+
+`&&` runs the installer only when the download succeeded. To review the installer first, run the `curl` part alone, read `horizon-install.sh`, then run `sh horizon-install.sh`. Then open a new terminal if needed and run `horizon version`.
 
 To pin an exact release instead of the latest, run `VERSION=v1.1.0 sh horizon-install.sh` (replace with the release you want).
 
