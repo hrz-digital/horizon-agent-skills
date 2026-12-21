@@ -3,11 +3,11 @@
 ## v1.9.0
 
 ### Added
-- `horizon-runtime` teaches User administration: an Agent creates and updates business and Test Users, manages their Platform Access and Login Access, and assigns an existing Authorization Profile through the User administration affordances current Discovery returns, with its Owner User's authority. It confirms each change, reads it back, administers standard Users only, never changes its Owner, and never sends a password, so the person completes First access. Adds the `test-user-preparation` scenario.
+- `horizon-runtime` teaches User administration: an Agent creates and updates business and Test Users, manages their Platform Access and Login Access, and assigns an existing Authorization Profile through the User administration affordances current Discovery returns, with its Owner User's authority. An Agent whose Owner is HSC also adds and removes a business User's User Relation links, then verifies the resulting access with Authorization Diagnosis. It confirms each change, reads it back, administers standard Users only, never changes its Owner, and never sends a password, so the person completes First access. Adds the `test-user-preparation` scenario.
 
 ### Changed
 - `horizon-metadata-authoring` Test User fixtures: an Agent prepares a missing Test User itself when Discovery offers User administration, and hands off to a human only when it does not. `horizon` routes User administration to `horizon-runtime`.
-- Authorization guidance keeps Permission Groups, Grants, Profiles, Access Scopes, their rules and User-level scope links read-only for Agents, and now separates assigning an existing Profile, which is User administration.
+- Authorization guidance keeps Permission Groups, Grants, Profiles, Access Scopes and their rules read-only for Agents, and now treats assigning an existing Profile and changing a business User's User Relation links as User administration.
 
 ## v1.8.2
 
