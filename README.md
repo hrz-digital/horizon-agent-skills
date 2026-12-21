@@ -54,15 +54,16 @@ curl -fsSL https://platform.hrz.digital/cli/install.sh -o horizon-install.sh && 
 
 To pin an exact release instead of the latest, run `VERSION=v1.1.0 sh horizon-install.sh` (replace with the release you want).
 
-Windows PowerShell:
+Windows PowerShell, preferably in Windows Terminal and not as administrator:
 
 ```powershell
+cd $env:USERPROFILE
 irm https://platform.hrz.digital/cli/install.ps1 -OutFile horizon-install.ps1
 Get-Content .\horizon-install.ps1
 powershell -ExecutionPolicy Bypass -File .\horizon-install.ps1
 ```
 
-Then open a new terminal if needed and run `horizon version`.
+Then open a new terminal, so it finds `horizon`, and run `horizon version`.
 
 ### 2. Install Horizon Skills
 
