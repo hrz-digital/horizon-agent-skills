@@ -18,7 +18,7 @@ Start with your goal. `horizon` connects to the selected Installation and coordi
 
 | Skill | When to use it |
 | --- | --- |
-| [`horizon`](skills/horizon/SKILL.md) | Connect, select an Installation, route your request, and resume work. |
+| [`horizon`](skills/horizon/SKILL.md) | Connect, select an Installation, route your request, investigate a shared error report, and resume work. |
 | [`horizon-interview`](skills/horizon-interview/SKILL.md) | Clarify complex requirements, agree on a plan, and settle required approvals. |
 | [`horizon-ask-for-guidance`](skills/horizon-ask-for-guidance/SKILL.md) | Ask for read-only modeling advice, explanations of configured behavior, or help using the skills. Invoke this skill explicitly. |
 | [`horizon-design`](skills/horizon-design/SKILL.md) | Prepare Metadata-only Design Briefs for external Dashboard or header design, export existing Widgets, and reconcile returned improvements. |
@@ -75,7 +75,7 @@ horizon setup
 
 Run it once on each computer. `horizon setup` detects your operating system and the installed Harnesses (Claude Code, Codex, Antigravity, Pi and OpenCode), then downloads the latest Horizon Skills release from this repository, verifies it against `SHA256SUMS` and installs the skills where each Harness reads them. Nothing else is needed, including for Antigravity. Skills you edited are kept, and you are asked before any is replaced.
 
-The first time, setup asks how you will use Horizon. Choose **Platform User**: it installs the Horizon Skills and you are ready. **Horizon Staff** is only for people at HRZ Digital who run Horizon infrastructure with a Horizon AWS sign-in. Public Horizon Skills never need AWS credentials. When setup finishes, it shows your choice and the versions installed. Use `horizon setup --check` to see what it would do without changing anything.
+The first time, setup asks how you will use Horizon. Choose **Platform User**: it installs the Horizon Skills and you are ready. **Horizon Staff** is only for people at HRZ Digital who run Horizon infrastructure with a Horizon AWS sign-in. Public Horizon Skills never need AWS credentials. Their one staff-only extra, reading the server log behind a shared error report, is optional and uses the operator's own Horizon sign-in through the CLI. When setup finishes, it shows your choice and the versions installed. Use `horizon setup --check` to see what it would do without changing anything.
 
 You do not run setup again: `horizon update` keeps everything current, including the skills for a Harness you start using later.
 

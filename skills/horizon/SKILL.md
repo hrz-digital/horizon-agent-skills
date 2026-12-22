@@ -1,10 +1,10 @@
 ---
 name: horizon
-description: Coordinate Horizon work through Discovery. Use to select Installation, route runtime, Security or Metadata work, resume Workspace, or execute an agreed summary or saved plan when User says "implement plan" or "Executar o plano".
+description: Coordinate Horizon work through Discovery. Use to select Installation, route runtime, Security or Metadata work, resume Workspace, investigate a pasted Horizon error report, or execute an agreed summary or saved plan when User says "implement plan" or "Executar o plano".
 compatibility: Requires Horizon CLI 1.x and Horizon Discovery contract v1.
 metadata:
   author: hrz-digital
-  version: "1.10.0"
+  version: "1.11.0"
 ---
 
 # Horizon
@@ -28,7 +28,7 @@ The normal scenario has no errors. Run platform requests with `--json` and judge
 
 Exit codes: `0` ok; `1` internal or HTTP 5xx; `2` validation, HTTP 404 or another 4xx; `3` conflict (HTTP 409 or 412); `4` transport failure; `5` authentication required (HTTP 401); `6` permission denied (HTTP 403); `7` human intervention required. Envelope `status` is `action_required` for exits `5` and `7`.
 
-- **5xx (exit `1`), or a CLI or transport failure** (exit `4`, network, TLS, malformed or unreadable envelope): stop all Horizon requests for this run, including diagnostic reads. Report the status and `error.message` to the operator and wait. Never retry with a variant.
+- **5xx (exit `1`), or a CLI or transport failure** (exit `4`, network, TLS, malformed or unreadable envelope): stop all Horizon requests for this run, including diagnostic reads. Report the status, `error.message` and, when the response carries one, `data.body.error.correlationId` to the operator, so it can be shared, and wait. Never retry with a variant. One exception: the read-only [server log lookup](references/error-reports.md#server-log-lookup) for that correlation ID, by Horizon Staff, when User asked to investigate or agrees. It allows no other Horizon request.
 - **404 or 405 on a request you made** (exit `2`): the path or method was not an advertised one, or the capability is unavailable. Never retry a variant or a neighboring route. Return to the nearest Discovery document that should link to it, re-request that document in the same Metadata Context, and follow the link it returns. If Discovery advertises no such link, the capability is absent: report its stated reason and skip that step. If you built the path yourself, say so in your report. A 404 on a link Discovery did advertise means the target changed: refresh the listing it came from.
 - **401 or 403** (exit `5` or `6`): authority is missing. Stop that step, report the status and reason, and never route around it through another affordance or credential. Unrelated steps that Discovery shows as available may continue.
 - **409, 422 and other 4xx that carry issues or a remediation** (exit `3` for 409, `2` otherwise): follow the response's own remediation in `data.body` and the authoring skill's rules for that case, then re-validate. Never adjust a payload by guessing.
@@ -49,6 +49,7 @@ Completion: compatible CLI 1.x and Discovery v1 confirmed, selected Connection P
 - Prepare a Design Brief for external Dashboard or Structure header design, export an existing Widget for improvement, or reconcile a returned external design → follow [horizon-design](../horizon-design/SKILL.md). Brief export is read-only Metadata work and does not create a Workspace. Direct in-platform edits remain with authoring.
 
 - "implement plan" / "Executar o plano" → follow **Implement approved plan** above; no path required.
+- Pasted Horizon error report, or a request to investigate a `correlationId` → follow [Error reports and server logs](references/error-reports.md). It needs no Discovery bootstrap or Workspace.
 - Installation SMTP configuration or email delivery check, authorized Dashboard inspection, Business Data, Action, Process run, Process Instance listing/inspection, assigned Human Interaction response, administrative process-control request, User administration (creating or updating business and Test Users, their Platform Access, Login Access or Profile assignment), Security administration (Authorization Profiles, Permission Groups, grants, Access Scopes and rules), or operator capability and permission troubleshooting (why a User cannot see or execute something, Permission Group grants, Access Scopes, Authorization Profile assignments, or Authorization Diagnosis) → follow `horizon-runtime`. Inspect current authority there; when no executable affordance is available, hand off the change to an eligible human.
 - Published Metadata architecture audit or post-Publication AMT verification → follow `horizon-architecture-analysis`.
 - Dashboard identity or Installation-default proposal, Structure, Field, Relation, Expression, Process Definition or its Structure Action bindings, trigger, recurring summary alert, notification behavior, Human Interaction orchestration, Data Source, Page, View, Widget, Report Template, or other Metadata proposal, including implementation of selected AMT → follow `horizon-metadata-authoring`. These automation intents use the existing three-layer proposal, not a separate process router.

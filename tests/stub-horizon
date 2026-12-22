@@ -103,6 +103,8 @@ elif args and args[0] == "request":
                 raise SystemExit(1)
     else:
         print(json.dumps(state.get("response", {"ok": True}), separators=(",", ":")))
+elif " ".join(args[:2]) in state.get("commandOutputs", {}):
+    print(state["commandOutputs"][" ".join(args[:2])], end="")
 else:
     print("unexpected command", file=sys.stderr)
     raise SystemExit(2)

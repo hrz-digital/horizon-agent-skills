@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.11.0
+
+### Added
+- `horizon` recognises an error report copied from the Horizon UI, explains it, and confirms the Installation. For Horizon Staff with the operator role it reads the server log of that correlation ID with `horizon installation logs`; other Users are told to send the report to Horizon Staff. The log lookup needs a Horizon CLI release that has the command. Adds the `error-report-user`, `error-report-staff` and `error-report-no-correlation` scenarios.
+
+### Changed
+- On a 5xx, the Agent also reports the response's `correlationId`. The stop rule has one exception: the read-only log lookup for that ID, by Horizon Staff, when the User asked to investigate or agrees.
+
 ## v1.10.0
 
 ### Added

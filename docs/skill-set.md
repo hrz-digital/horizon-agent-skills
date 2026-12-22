@@ -8,7 +8,7 @@ This repository packages portable workflow skills for AI Agents operating Horizo
 
 For a visual introduction to the four capability pillars and their supporting workflows, see [What you can do](../README.md#what-you-can-do).
 
-- [`horizon`](../skills/horizon/SKILL.md) — verify CLI, explicitly select live-valid customer Installation, bootstrap Discovery, classify work, select or resume Workspace, and record handoff.
+- [`horizon`](../skills/horizon/SKILL.md) — verify CLI, explicitly select live-valid customer Installation, bootstrap Discovery, classify work, select or resume Workspace, investigate shared error reports, and record handoff.
 - [`horizon-design`](../skills/horizon-design/SKILL.md) — generate Metadata-only Design Briefs for new Dashboards and Structure headers, export existing Widget baselines, and reconcile returned designs before authoring.
 - [`horizon-interview`](../skills/horizon-interview/SKILL.md) — clarify intent, summarize agreed work in chat, obtain required confirmations, and reserve files for exceptional plans.
 - [`horizon-metadata-authoring`](../skills/horizon-metadata-authoring/SKILL.md) — propose Metadata, including Process Definitions and their Structure Action bindings, through a Workspace and human review.

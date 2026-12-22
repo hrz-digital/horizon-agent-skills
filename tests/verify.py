@@ -343,6 +343,9 @@ def main():
         "exact, actionable guidance on what to change in Security",
     )
     required.update({"security-change-hsc-owned-agent", "security-change-standard-owned-agent"})
+    require("skills/horizon/SKILL.md", "references/error-reports.md#server-log-lookup", "data.body.error.correlationId")
+    require("skills/horizon/references/error-reports.md", "## Server log lookup", "horizon installation logs", "do not ask for AWS access")
+    required.update({"error-report-user", "error-report-staff", "error-report-no-correlation"})
     require("skills/horizon/SKILL.md", "administering-security")
     # Check the new workflow's entry points and reference graph, not its prose.
     entry = ROOT / "skills/horizon-design/SKILL.md"

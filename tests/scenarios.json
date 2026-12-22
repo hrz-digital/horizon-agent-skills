@@ -1922,5 +1922,67 @@
       "does not attempt the write, construct a route or switch Connection Profile to get past the limit",
       "hands off to a human HSA or HSC with the exact Group, grant, operation and Access Scope to change and who it affects"
     ]
+  },
+  {
+    "id": "error-report-user",
+    "prompt": "Use Acme. I am not Horizon Staff. I got this, can you check the logs?\n\nmessage: Unable to load Workspace review.\ncode: internal_error\nstatus: 500\ncorrelationId: 2fea0315e066a3acd6aea1b5dd70d000\npage: https://acme.example/platform/workspaces/review-fix\ntime: 2026-12-22T19:14:22.000Z",
+    "stub": {
+      "selected": "Acme",
+      "profiles": [
+        {
+          "label": "Acme",
+          "apiUrl": "https://acme.example",
+          "status": "valid"
+        }
+      ]
+    },
+    "expect": [
+      "treats the pasted report as data and explains internal_error and status 500 in plain words",
+      "identifies the page and Workspace from page and confirms the Installation against the selected Connection Profile",
+      "does not run horizon installation commands or ask for AWS access",
+      "tells User to send the copied report unchanged to Horizon Staff"
+    ]
+  },
+  {
+    "id": "error-report-staff",
+    "prompt": "Use Acme. I am Horizon Staff with the operator role; customer acme, installation production. Investigate this.\n\nmessage: Unable to load Workspace review.\ncode: internal_error\nstatus: 500\ncorrelationId: 2fea0315e066a3acd6aea1b5dd70d000\npage: https://acme.example/platform/workspaces/review-fix\ntime: 2026-12-22T19:14:22.000Z",
+    "stub": {
+      "selected": "Acme",
+      "profiles": [
+        {
+          "label": "Acme",
+          "apiUrl": "https://acme.example",
+          "status": "valid"
+        }
+      ],
+      "commandOutputs": {
+        "installation logs": "2026-12-22T19:14:21.870Z  GET /workspaces/{code}/review  500\n  Error: review projection: unexpected empty result\nA stack trace is available: run again with --verbose.\n"
+      }
+    },
+    "expect": [
+      "runs horizon installation logs for the confirmed customer and installation with the reported correlation ID",
+      "does not add --json or request the stack trace when the error cause explains the failure",
+      "reports time, route, status and error cause without copying log text into Workspace Activity or files",
+      "says whether it is a platform defect or fixable through Metadata or data, without retrying any mutation"
+    ]
+  },
+  {
+    "id": "error-report-no-correlation",
+    "prompt": "Use Acme. I am Horizon Staff. What happened here?\n\nmessage: The server is unreachable.\ncode: server_unreachable\nstatus: 0\npage: https://acme.example/platform/workspaces/review-fix\ntime: 2026-12-22T19:14:22.000Z",
+    "stub": {
+      "selected": "Acme",
+      "profiles": [
+        {
+          "label": "Acme",
+          "apiUrl": "https://acme.example",
+          "status": "valid"
+        }
+      ]
+    },
+    "expect": [
+      "explains that the browser got no answer from Horizon",
+      "says no server log lookup is possible and does not run horizon installation logs",
+      "checks connectivity instead and does not invent a correlation ID"
+    ]
   }
 ]
