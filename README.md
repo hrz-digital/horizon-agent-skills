@@ -23,7 +23,7 @@ Start with your goal. `horizon` connects to the selected Installation and coordi
 | [`horizon-ask-for-guidance`](skills/horizon-ask-for-guidance/SKILL.md) | Ask for read-only modeling advice, explanations of configured behavior, or help using the skills. Invoke this skill explicitly. |
 | [`horizon-design`](skills/horizon-design/SKILL.md) | Prepare Metadata-only Design Briefs for external Dashboard or header design, export existing Widgets, and reconcile returned improvements. |
 | [`horizon-metadata-authoring`](skills/horizon-metadata-authoring/SKILL.md) | Build data models, Pages, Dashboards, Widgets, Report Templates, and automation through a Workspace and human review. |
-| [`horizon-runtime`](skills/horizon-runtime/SKILL.md) | Inspect Dashboards, work with Business Data, run Actions and Processes, handle assigned interactions, and configure or test Installation SMTP. |
+| [`horizon-runtime`](skills/horizon-runtime/SKILL.md) | Inspect Dashboards, work with Business Data, run Actions and Processes, handle assigned interactions, administer Users and Security, and configure or test Installation SMTP. |
 | [`horizon-architecture-analysis`](skills/horizon-architecture-analysis/SKILL.md) | Audit Published Metadata, track architectural concerns, and verify implemented improvements. |
 
 See [how the skill set is organized](docs/skill-set.md) for workflow ownership and detailed guidance.

@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.10.0
+
+### Added
+- `horizon-runtime` teaches Security administration: an Agent whose Owner is HSC creates and updates Authorization Profiles, Permission Groups and Access Scopes and replaces their Groups, grants and rules through the affordances current Discovery returns. It reads the live state, confirms the before/after difference, writes complete replacements, and verifies with Authorization Diagnosis. Adds the `security-change-hsc-owned-agent` and `security-change-standard-owned-agent` scenarios.
+
+### Changed
+- Authorization state is no longer read-only for every Agent. A standard Owner's Agent, or an Installation without the affordances, still hands off to a human HSA or HSC.
+- An HSC-owned Agent changes a Profile's sign-in applications; registering applications and Integration work stay human-only.
+- `horizon` routes Security administration to `horizon-runtime`, and broad Security redesigns go through `horizon-interview`.
+
 ## v1.9.0
 
 ### Added

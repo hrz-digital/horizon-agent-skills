@@ -337,10 +337,13 @@ def main():
     require(
         "skills/horizon-runtime/SKILL.md",
         "## Investigating capabilities and permissions",
-        "read-only authorization inspection affordances",
-        "read-only inspection and diagnosis authority",
+        "authorization inspection affordances",
+        "## Administering Security",
+        "Owner is not HSC or the Installation runs an older Core",
         "exact, actionable guidance on what to change in Security",
     )
+    required.update({"security-change-hsc-owned-agent", "security-change-standard-owned-agent"})
+    require("skills/horizon/SKILL.md", "administering-security")
     # Check the new workflow's entry points and reference graph, not its prose.
     entry = ROOT / "skills/horizon-design/SKILL.md"
     assert entry.exists()

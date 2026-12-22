@@ -4,7 +4,7 @@ description: Plan unclear, broad, multi-step, bulk, relational, destructive, or 
 compatibility: Requires Horizon CLI 1.x and Horizon Discovery contract v1 when platform facts are needed.
 metadata:
   author: hrz-digital
-  version: "1.9.0"
+  version: "1.10.0"
 ---
 
 # Horizon Interview
@@ -15,7 +15,7 @@ Settle intent before execution. Current Discovery supplies platform contracts an
 
 Apply these gates after `horizon` bootstrap and initial Discovery/Metadata inspection:
 
-- **Clarification:** interview unresolved or substantial Metadata work and unclear, broad, multi-step, bulk, relational, destructive, or cross-surface runtime work. Ask only what inspection and the request cannot settle. Fully specified localized work can proceed directly.
+- **Clarification:** interview unresolved or substantial Metadata work and unclear, broad, multi-step, bulk, relational, destructive, or cross-surface runtime work, and broad Security redesigns. Ask only what inspection and the request cannot settle. Fully specified localized work can proceed directly.
 - **Default:** show a concise plan summary in chat, confirm clarified decisions and required approvals, then execute in the same session. Skip the interview round when the agent has no question, and wait for approval before proposing any mutation. Multiple Structures, bulk work, and interview depth do not by themselves require a file.
 - **Business Data:** every Business Data mutation needs explicit confirmation of target, records, values, and intended effect, whether planned in chat or in a file. A bulk write is a plan to confirm before it runs: state the affected count, the Field and values, the Data Scope (Real or Test), and how a partial run will be reported.
 - **Plan file:** use one only for large work spanning multiple sessions with substantial dependencies or sequencing, or when User explicitly requests a durable plan. Routine interruptions do not require a file; use Workspace Activity for Metadata continuity.
